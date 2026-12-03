@@ -1,20 +1,11 @@
 "use client";
 import { useEffect, useState } from "react";
 
-/** Pemilih bahasa (EN/ID) dan tema (terang/gelap). Disimpan di kuki dan localStorage. */
+import PilihBahasaLuas from "./PilihBahasaLuas";
+
+/** Pemilih bahasa: EN dan ID manual, lebih dari 200 bahasa lain lewat terjemahan otomatis peramban. */
 export function PilihBahasa({ bahasa }: { bahasa: "en" | "id" }) {
-  function ganti(b: "en" | "id") {
-    document.cookie = `ts_lang=${b}; path=/; max-age=31536000; samesite=lax`;
-    const u = new URL(location.href);
-    u.searchParams.delete("lang");
-    location.href = u.toString();
-  }
-  return (
-    <div className="pilih-bahasa" role="group" aria-label="Language">
-      <button type="button" aria-pressed={bahasa === "en"} onClick={() => ganti("en")}>EN</button>
-      <button type="button" aria-pressed={bahasa === "id"} onClick={() => ganti("id")}>ID</button>
-    </div>
-  );
+  return <PilihBahasaLuas bahasa={bahasa} />;
 }
 
 export function PilihTema({ label }: { label: string }) {

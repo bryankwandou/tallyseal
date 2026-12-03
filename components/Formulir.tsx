@@ -206,7 +206,9 @@ export default function Formulir({ skema, slug, bahasa, uji = false, pratinjau =
             <h1>{skema.judul}</h1>
             <p className="terekam">{skema.konfirmasi && skema.konfirmasi !== k.terekam ? skema.konfirmasi : k.terekam}</p>
             <svg className="centang-selesai" viewBox="0 0 52 52" aria-hidden><circle cx="26" cy="26" r="24" /><path d="M15 27l7 7 15-16" /></svg>
-            <dl className="bukti">
+            <details className="detail-bukti">
+              <summary>{k.rincianBukti}</summary>
+              <dl className="bukti">
               <dt>{k.idTanggapan}</dt><dd className="mono">{bukti.id}</dd>
               <dt>{k.waktuServer}</dt>
               <dd>{waktu.toLocaleString(bahasa === "id" ? "id-ID" : "en-GB", { dateStyle: "long", timeStyle: "medium", timeZone: "Asia/Makassar" })} WITA <span className="redup mono">({bukti.waktu})</span></dd>
@@ -227,6 +229,7 @@ export default function Formulir({ skema, slug, bahasa, uji = false, pratinjau =
               <button type="button" className="tombol-kedua" onClick={() => { navigator.clipboard?.writeText(teksBukti).then(() => { setTersalin(true); setTimeout(() => setTersalin(false), 1800); }).catch(() => {}); }}>{tersalin ? k.tersalin : k.salinBukti}</button>
               <a className="tombol-kedua" href={tautanCek}>{k.periksa}</a>
             </div>
+            </details>
             <p><button type="button" className="tautan" onClick={lagi}>{k.kirimLagi}</button></p>
           </section>
         </div>

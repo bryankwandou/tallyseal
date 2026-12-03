@@ -9,19 +9,19 @@ export default function Beranda({ searchParams }: { searchParams: { lang?: strin
   const b = bahasaUi(searchParams.lang);
   const t = (en: string, id: string) => (b === "id" ? id : en);
   const langkah = [
-    { j: t("Build the form", "Susun formulir"), d: t("Thirteen question types, sections, skip logic, and scoring rules set from the editor. Start blank or from a SUS, I-CVI, or Likert template.", "Tiga belas jenis pertanyaan, bagian, logika lompat, dan aturan skor diatur dari editor. Mulai dari kosong atau dari template SUS, I-CVI, atau Likert.") },
-    { j: t("Collect responses", "Kumpulkan tanggapan"), d: t("Respondents get a plain, phone-friendly form. Each submission is stored with the server time and the exact schema version it answered.", "Responden mendapat formulir sederhana yang nyaman di HP. Setiap kiriman disimpan dengan waktu server dan versi skema yang dijawab.") },
-    { j: t("Seal each one", "Segel setiap tanggapan"), d: t("The server hashes the canonical response, links it to the previous hash, and writes the hashes to Solana devnet.", "Server meng-hash tanggapan kanonik, mengaitkannya ke hash sebelumnya, lalu menulis hash itu ke Solana devnet.") },
-    { j: t("Prove it later", "Buktikan kemudian"), d: t("Anyone can recompute the chain on the public verification page. Exports carry every hash plus a file checksum.", "Siapa pun dapat menghitung ulang rantai di halaman verifikasi publik. Ekspor memuat setiap hash dan checksum berkas.") },
+    { j: t("Write your questions", "Tulis pertanyaan"), d: t("Short answers, multiple choice, rating scales, grids and sections. Or start from a ready SUS, I-CVI or Likert template.", "Isian singkat, pilihan ganda, skala, petak, dan bagian. Bisa juga mulai dari template SUS, I-CVI, atau Likert yang sudah jadi.") },
+    { j: t("Share one link", "Bagikan satu tautan"), d: t("Respondents open it on their phone, answer, and press Submit. No account, no app to install.", "Responden membukanya di HP, menjawab, lalu menekan Kirim. Tanpa akun dan tanpa memasang aplikasi.") },
+    { j: t("Answers are locked", "Jawaban terkunci"), d: t("Each answer gets a digital fingerprint and is linked to the one before it, so a quiet edit later would show up.", "Setiap jawaban diberi sidik jari digital dan dirangkai dengan jawaban sebelumnya, sehingga perubahan diam-diam akan ketahuan.") },
+    { j: t("Show your examiner", "Tunjukkan ke penguji"), d: t("Send the check page. It recalculates everything in the open and says INTACT or BROKEN.", "Kirim halaman pemeriksaan. Halaman itu menghitung ulang semuanya secara terbuka dan menyatakan UTUH atau RUSAK.") },
   ];
   return (
     <div className="landing">
       <header className="bilah-atas">
         <a href="/" className="merek"><img src="/logo.svg" alt="" width={28} height={28} /> Tallyseal</a>
-        <nav className="nav-dasbor sembunyi-hp" aria-label="Main"><a href="#cara">{t("How it works", "Cara kerja")}</a><a href="#bukti">{t("Verification", "Verifikasi")}</a><a href="#template">{t("Templates", "Template")}</a></nav>
+        <nav className="nav-dasbor sembunyi-hp" aria-label="Main"><a href="#cara">{t("How it works", "Cara kerja")}</a><a href="#bukti">{t("Checking", "Pemeriksaan")}</a><a href="#template">{t("Templates", "Template")}</a></nav>
         <div className="bilah-kanan">
           <PilihBahasa bahasa={b} />
-          <PilihTema label={t("Switch theme", "Ganti tema")} />
+          <PilihTema label={t("Switch light or dark theme", "Ganti tema terang atau gelap")} />
           <a className="tautan" href="/masuk">{t("Sign in", "Masuk")}</a>
           <a className="tombol-utama" href="/daftar">{t("Create account", "Buat akun")}</a>
         </div>
@@ -29,62 +29,70 @@ export default function Beranda({ searchParams }: { searchParams: { lang?: strin
       <main>
         <section className="hero">
           <div className="hero-teks">
-            <h1>{t("Research forms you can prove were not edited.", "Formulir penelitian yang terbukti tidak diubah.")}</h1>
-            <p className="hero-sub">{t("Tallyseal works like the form builders you already know, with one addition: every response gets a SHA-256 fingerprint, joins a hash chain, and is anchored on Solana devnet. Reviewers can check your data without trusting you or the database.", "Tallyseal bekerja seperti pembuat formulir yang sudah Anda kenal, dengan satu tambahan: setiap tanggapan mendapat sidik jari SHA-256, masuk ke rantai hash, dan dijangkarkan di Solana devnet. Penguji dapat memeriksa data Anda tanpa harus percaya pada Anda atau pada basis datanya.")}</p>
+            <p className="sapa">{t("For students and researchers", "Untuk mahasiswa dan peneliti")}</p>
+            <h1>{t("Questionnaires people actually finish, with answers nobody can quietly change.", "Kuesioner yang enak diisi, dengan jawaban yang tidak bisa diubah diam-diam.")}</h1>
+            <p className="hero-sub">{t("Make a form the way you already know, share the link, and collect answers. Every answer is sealed the moment it arrives, so your examiner can check the data for themselves.", "Buat formulir seperti biasa, bagikan tautannya, lalu kumpulkan jawaban. Setiap jawaban langsung disegel saat masuk, sehingga penguji bisa memeriksa sendiri keaslian datanya.")}</p>
             <div className="baris-tombol">
-              <a className="tombol-utama besar" href={`/f/${SLUG_SUS}?lang=id`}>{t("Open the SUS questionnaire", "Buka kuesioner SUS")}</a>
-              <a className="tombol-kedua besar" href={`/v/${SLUG_SUS}`}>{t("See its verification page", "Lihat halaman verifikasinya")}</a>
+              <a className="tombol-utama besar" href={`/f/${SLUG_SUS}`}>{t("Fill in the SUS questionnaire", "Isi kuesioner SUS")}</a>
+              <a className="tombol-kedua besar" href={`/v/${SLUG_SUS}`}>{t("Open the check page", "Buka halaman pemeriksaan")}</a>
             </div>
+            <p className="catatan-hero redup kecil">{t("About 3 minutes. 10 statements, answered on a 1 to 5 scale.", "Sekitar 3 menit. 10 pernyataan, dijawab dengan skala 1 sampai 5.")}</p>
           </div>
-          <div className="hero-demo kartu">
-            <p className="label-demo">{t("Try it: edit any response below.", "Coba: ubah salah satu tanggapan di bawah.")}</p>
-            <DemoRantai bahasa={b} />
+          <div className="panggung-3d" aria-hidden="true">
+            <div className="tumpuk-3d">
+              <div className="lembar-3d l-belakang"><i /><i /><i /></div>
+              <div className="lembar-3d l-tengah"><i /><i /><i /><i /></div>
+              <div className="lembar-3d l-depan">
+                <b className="judul-lembar" />
+                <span className="baris-opsi"><em className="bulat" /><i /></span>
+                <span className="baris-opsi"><em className="bulat penuh" /><i /></span>
+                <span className="baris-opsi"><em className="bulat" /><i /></span>
+                <span className="skala-mini">{[1, 2, 3, 4, 5].map((n) => <em key={n} className={n === 4 ? "pilih" : ""}>{n}</em>)}</span>
+                <span className="segel-3d">
+                  <svg viewBox="0 0 24 24" width="22" height="22"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                </span>
+              </div>
+            </div>
           </div>
         </section>
         <section id="cara" className="bagian-landing">
           <h2>{t("How it works", "Cara kerja")}</h2>
           <ol className="langkah">
-            {langkah.map((x, i) => <li key={i} style={{ ["--i" as string]: i }}><span className="nomor-langkah mono">0{i + 1}</span><h3>{x.j}</h3><p>{x.d}</p></li>)}
+            {langkah.map((x, i) => <li key={i} style={{ ["--i" as string]: i }}><span className="nomor-langkah">{i + 1}</span><h3>{x.j}</h3><p>{x.d}</p></li>)}
           </ol>
         </section>
         <section id="bukti" className="bagian-landing dua-kolom">
           <div>
-            <h2>{t("What the verification page checks", "Apa yang diperiksa halaman verifikasi")}</h2>
+            <h2>{t("Try changing an answer", "Coba ubah satu jawaban")}</h2>
+            <p className="redup">{t("Below are three sealed answers. Edit any of them and watch the seal break from that point on. The check page does the same calculation on your real data.", "Di samping ada tiga jawaban yang sudah disegel. Ubah salah satunya, lalu lihat segelnya putus mulai dari jawaban itu. Halaman pemeriksaan melakukan hitungan yang sama pada data asli Anda.")}</p>
             <ul className="daftar-cek">
-              <li>{t("The stored text of each response still hashes to its recorded fingerprint.", "Teks tersimpan setiap tanggapan masih menghasilkan sidik jari yang tercatat.")}</li>
-              <li>{t("Each chain hash equals SHA-256 of the previous chain hash plus the response hash, with no gaps in the sequence.", "Setiap hash rantai sama dengan SHA-256 dari hash rantai sebelumnya ditambah hash tanggapan, tanpa nomor yang hilang.")}</li>
-              <li>{t("The hashes written to Solana devnet match the database, signed by the form's anchor key.", "Hash yang ditulis ke Solana devnet sama dengan basis data, ditandatangani kunci jangkar formulir.")}</li>
-              <li>{t("A respondent can paste their receipt ID and fingerprint to confirm their own answer is still there.", "Responden dapat menempel ID dan sidik jari dari buktinya untuk memastikan jawabannya masih ada.")}</li>
+              <li>{t("Each stored answer still matches its fingerprint.", "Setiap jawaban tersimpan masih cocok dengan sidik jarinya.")}</li>
+              <li>{t("No answer is missing or moved in the sequence.", "Tidak ada jawaban yang hilang atau berpindah urutan.")}</li>
+              <li>{t("A public copy of the fingerprints on Solana devnet agrees with the database.", "Salinan publik sidik jari di Solana devnet sama dengan basis data.")}</li>
+              <li>{t("A respondent can confirm their own answer is still there.", "Responden dapat memastikan jawabannya sendiri masih ada.")}</li>
             </ul>
           </div>
-          <div className="kartu kutipan">
-            <p className="mono kecil redup">GET /api/f/{SLUG_SUS}/verifikasi</p>
-            <pre className="mono kecil">{`{
-  "status": "UTUH",
-  "rantai": [{ "rantai": "nyata",
-    "jumlah": 15,
-    "hash_terakhir": "9f2c…" }],
-  "onchain": [{ "status": "cocok" }]
-}`}</pre>
+          <div className="kartu">
+            <DemoRantai bahasa={b} />
           </div>
         </section>
         <section id="template" className="bagian-landing">
-          <h2>{t("Templates for common instruments", "Template untuk instrumen umum")}</h2>
+          <h2>{t("Ready-made templates", "Template siap pakai")}</h2>
           <div className="grid-fitur">
-            <div className="kartu"><h3>System Usability Scale</h3><p className="redup">{t("Ten items on a 1 to 5 scale. Odd items count x − 1, even items 5 − x, total × 2.5, all configured as data rather than code.", "Sepuluh butir skala 1 sampai 5. Butir ganjil x − 1, genap 5 − x, total × 2,5, semuanya diatur sebagai data, bukan kode.")}</p></div>
-            <div className="kartu"><h3>I-CVI</h3><p className="redup">{t("Expert relevance ratings on a 1 to 4 scale, with the per-item proportion of 3 and 4 and the S-CVI average.", "Penilaian relevansi pakar skala 1 sampai 4, dengan proporsi nilai 3 dan 4 per item serta rerata S-CVI.")}</p></div>
-            <div className="kartu"><h3>{t("Likert grid", "Petak Likert")}</h3><p className="redup">{t("Agreement statements in one grid, with subscale means.", "Pernyataan setuju dalam satu petak, dengan rerata subskala.")}</p></div>
-            <div className="kartu"><h3>{t("Exports", "Ekspor")}</h3><p className="redup">{t("CSV and JSON with each response's hash, chain hash, schema version and devnet signature, plus a SHA-256 checksum of the file.", "CSV dan JSON berisi hash, hash rantai, versi skema, dan signature devnet tiap tanggapan, ditambah checksum SHA-256 berkas.")}</p></div>
+            <div className="kartu"><h3>System Usability Scale</h3><p className="redup">{t("Ten statements on a 1 to 5 scale. The SUS score is calculated for you.", "Sepuluh pernyataan skala 1 sampai 5. Skor SUS dihitung otomatis.")}</p></div>
+            <div className="kartu"><h3>I-CVI</h3><p className="redup">{t("Experts rate each item from 1 to 4; the item index and average are shown per item.", "Pakar menilai setiap butir dari 1 sampai 4; indeks butir dan reratanya tampil per butir.")}</p></div>
+            <div className="kartu"><h3>{t("Likert grid", "Petak Likert")}</h3><p className="redup">{t("Agreement statements in one grid, with averages per group.", "Pernyataan setuju dalam satu petak, dengan rerata per kelompok.")}</p></div>
+            <div className="kartu"><h3>{t("Excel-ready export", "Ekspor siap Excel")}</h3><p className="redup">{t("Download CSV or JSON for your thesis appendix, with the seal of every answer included.", "Unduh CSV atau JSON untuk lampiran skripsi, lengkap dengan segel setiap jawaban.")}</p></div>
           </div>
         </section>
         <section className="bagian-landing ajakan">
-          <h2>{t("Start with a template and publish in minutes.", "Mulai dari template dan terbitkan dalam hitungan menit.")}</h2>
+          <h2>{t("Start from a template and share it today.", "Mulai dari template dan bagikan hari ini.")}</h2>
           <div className="baris-tombol"><a className="tombol-utama besar" href="/daftar">{t("Create a free account", "Buat akun gratis")}</a><a className="tombol-kedua besar" href="/masuk">{t("Sign in", "Masuk")}</a></div>
         </section>
       </main>
       <footer className="kaki">
         <span>Tallyseal</span>
-        <span className="redup kecil">{t("Anchors use Solana devnet only. No mainnet transactions.", "Jangkar hanya memakai Solana devnet. Tidak ada transaksi mainnet.")}</span>
+        <span className="redup kecil">{t("Seals use Solana devnet only. No real money is involved.", "Segel hanya memakai Solana devnet. Tidak melibatkan uang sungguhan.")}</span>
         <a className="kecil" href="https://github.com/bryankwandou/tallyseal">GitHub</a>
       </footer>
     </div>

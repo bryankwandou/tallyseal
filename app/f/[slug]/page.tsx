@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { cookies } from "next/headers";
+import { PilihBahasa, PilihTema } from "@/components/Kendali";
 import Formulir from "@/components/Formulir";
 import { alasanTutup, formBySlug, versiForm } from "@/lib/form";
 import { kamus } from "@/lib/i18n";
@@ -18,11 +20,19 @@ export default async function HalamanForm({ params, searchParams }: { params: { 
   if (!f) notFound();
   const v = f.versi_terbit ? await versiForm(f.id, f.versi_terbit) : null;
   const tutup = await alasanTutup(f);
-  const bahasa = (searchParams.lang === "en" || searchParams.lang === "id" ? searchParams.lang : v?.skema.bahasa || "en") as "en" | "id";
+  const kuki = cookies().get("ts_lang")?.value;
+  const bahasa = (searchParams.lang === "en" || searchParams.lang === "id" ? searchParams.lang : kuki === "en" || kuki === "id" ? kuki : v?.skema.bahasa || "en") as "en" | "id";
+  const kendali = (
+    <div className="kendali-form">
+      <PilihBahasa bahasa={bahasa} />
+      <PilihTema label={bahasa === "id" ? "Ganti tema terang atau gelap" : "Switch light or dark theme"} />
+    </div>
+  );
   if (!v || tutup) {
     const k = kamus(bahasa);
     return (
       <div className="halaman-form" style={{ ["--tema" as string]: v?.skema.tema?.warna || "#1f5f8b" }}>
+        {kendali}
         <div className="kolom-form">
           <section className="kartu kartu-judul">
             <h1>{v?.skema.judul || "Form"}</h1>
@@ -44,7 +54,8 @@ export default async function HalamanForm({ params, searchParams }: { params: { 
     else isiAwal[it.id] = nilai.slice(0, 500);
   }
   return (
-    <main lang={bahasa}>
+    <main lang={bahasa} className="bungkus-form">
+      {kendali}
       <Formulir skema={v.skema} slug={f.slug} bahasa={bahasa} uji={searchParams.uji === "1"} isiAwal={Object.keys(isiAwal).length ? isiAwal : undefined} hashSkema={v.hash_skema} />
     </main>
   );
