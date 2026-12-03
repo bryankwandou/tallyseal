@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { bahasaUi } from "@/lib/bahasa-ui";
 import { laporanVerifikasi } from "@/lib/verifikasi";
 import TampilVerifikasi from "@/components/TampilVerifikasi";
-import { PilihBahasa } from "@/components/Kendali";
+import { PilihBahasa, PilihTema } from "@/components/Kendali";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
@@ -18,7 +18,10 @@ export default async function Verifikasi({ params, searchParams }: { params: { s
     <main className="halaman-publik">
       <header className="bilah-atas tipis">
         <a href="/" className="merek"><img src="/logo.svg" alt="" width={26} height={26} /> Tallyseal</a>
-        <PilihBahasa bahasa={b} />
+        <div className="bilah-kanan">
+          <PilihBahasa bahasa={b} />
+          <PilihTema label={t("Switch light or dark theme", "Ganti tema terang atau gelap")} />
+        </div>
       </header>
       <div className="lebar-isi sempit">
         <p className="redup kecil">{t("Public verification", "Verifikasi publik")}</p>
