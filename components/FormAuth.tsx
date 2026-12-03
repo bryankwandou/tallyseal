@@ -26,7 +26,7 @@ export default function FormAuth({ mode, bahasa }: { mode: "masuk" | "daftar"; b
   }
   return (
     <form className="kartu kartu-auth" onSubmit={kirim}>
-      <a href="/" className="merek"><img src="/logo.svg" alt="" width={28} height={28} /> Tallyseal</a>
+      <a href="/" className="merek"><img src="/logo.svg" alt="" width={28} height={28} /> <span translate="no" className="notranslate">Tallyseal</span></a>
       <h1>{mode === "masuk" ? t("Sign in", "Masuk") : t("Create an account", "Buat akun")}</h1>
       {mode === "daftar" && (
         <label className="medan">{t("Name", "Nama")}<input name="nama" autoComplete="name" maxLength={80} /></label>

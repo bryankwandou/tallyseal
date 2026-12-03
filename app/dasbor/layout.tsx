@@ -15,7 +15,7 @@ export default async function TataDasbor({ children }: { children: React.ReactNo
   return (
     <div className="dasbor">
       <header className="bilah-atas">
-        <a href="/dasbor" className="merek"><img src="/logo.svg" alt="" width={26} height={26} /> Tallyseal</a>
+        <a href="/dasbor" className="merek"><img src="/logo.svg" alt="" width={26} height={26} /> <span translate="no" className="notranslate">Tallyseal</span></a>
         <nav className="nav-dasbor" aria-label={t("Dashboard", "Dasbor")}>
           <a href="/dasbor">{t("Forms", "Formulir")}</a>
           {u.peran === "super" && <a href="/dasbor/crash">{t("Crash log", "Crash log")}</a>}

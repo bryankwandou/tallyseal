@@ -17,7 +17,7 @@ export default function Beranda({ searchParams }: { searchParams: { lang?: strin
   return (
     <div className="landing">
       <header className="bilah-atas">
-        <a href="/" className="merek"><img src="/logo.svg" alt="" width={28} height={28} /> Tallyseal</a>
+        <a href="/" className="merek"><img src="/logo.svg" alt="" width={28} height={28} /> <span translate="no" className="notranslate">Tallyseal</span></a>
         <nav className="nav-dasbor sembunyi-hp" aria-label="Main"><a href="#cara">{t("How it works", "Cara kerja")}</a><a href="#bukti">{t("Checking", "Pemeriksaan")}</a><a href="#template">{t("Templates", "Template")}</a></nav>
         <div className="bilah-kanan">
           <PilihBahasa bahasa={b} />
@@ -91,7 +91,7 @@ export default function Beranda({ searchParams }: { searchParams: { lang?: strin
         </section>
       </main>
       <footer className="kaki">
-        <span>Tallyseal</span>
+        <span translate="no" className="notranslate">Tallyseal</span>
         <span className="redup kecil">{t("Seals use Solana devnet only. No real money is involved.", "Segel hanya memakai Solana devnet. Tidak melibatkan uang sungguhan.")}</span>
         <a className="kecil" href="https://github.com/bryankwandou/tallyseal">GitHub</a>
       </footer>

@@ -17,7 +17,7 @@ export default async function Verifikasi({ params, searchParams }: { params: { s
   return (
     <main className="halaman-publik">
       <header className="bilah-atas tipis">
-        <a href="/" className="merek"><img src="/logo.svg" alt="" width={26} height={26} /> Tallyseal</a>
+        <a href="/" className="merek"><img src="/logo.svg" alt="" width={26} height={26} /> <span translate="no" className="notranslate">Tallyseal</span></a>
         <div className="bilah-kanan">
           <PilihBahasa bahasa={b} />
           <PilihTema label={t("Switch light or dark theme", "Ganti tema terang atau gelap")} />
