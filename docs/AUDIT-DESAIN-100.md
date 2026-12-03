@@ -148,10 +148,29 @@ Status: **Ya** = terpenuhi dan sudah dicek; **Belum** = belum terpenuhi atau bel
 | 93 | Diuji di mode gelap | Ya | 04 |
 | 94 | Diuji di Firefox | Ya | `docs/uji_lintas_browser.py`: desktop dan HP lulus, tangkapan `bukti/lintas_firefox_*` |
 | 95 | Diuji di Safari/WebKit | Ya | Mesin WebKit (Playwright) desktop dan HP lulus, tangkapan `bukti/lintas_webkit_*`; total 40/40 lulus (`bukti/uji_lintas_browser.json`) |
-| 96 | Skor Lighthouse diukur | Ya | Landing: kinerja 88, aksesibilitas 100, praktik terbaik 100, SEO 100. Formulir (terang/gelap): kinerja 98/92, aksesibilitas 100, praktik terbaik 100, SEO 60 karena formulir sengaja `noindex` |
-| 97 | Video walkthrough | Ya | `docs/walkthrough.webm` (Playwright, produksi) |
-| 98 | Tangkapan layar bukti | Ya | `docs/bukti/01–07` |
+| 96 | Skor Lighthouse diukur | Ya | Landing (versi 3 Des malam): kinerja 86, aksesibilitas 100, praktik terbaik 100, SEO 100. Formulir (terang/gelap): kinerja 98/92, aksesibilitas 100, praktik terbaik 100, SEO 60 karena formulir sengaja `noindex` |
+| 97 | Video walkthrough | Ya | `docs/walkthrough.webm` (Playwright, produksi, 44 detik), juga diputar di landing bagian Walkthrough |
+| 98 | Tangkapan layar bukti | Ya | `docs/bukti/01–09` dan `landing2_*` |
 | 99 | README menjelaskan cara verifikasi | Ya | README repo |
 | 100 | Laporan audit ini disimpan di repo | Ya | `docs/AUDIT-DESAIN-100.md` |
 
 Hasil: 99 Ya, 1 Belum (nomor 60: uji dengan pembaca layar sungguhan).
+
+## Pembaruan landing 3 Desember 2026 (malam)
+
+Pembanding: splicecraft.vercel.app (12 bagian, video demo, alat interaktif, FAQ). Landing Tallyseal sebelumnya hanya 5 bagian. Yang ditambahkan, semuanya berisi data atau fungsi nyata:
+
+| Bagian | Isi | Bukti |
+|---|---|---|
+| Angka langsung | Jumlah tanggapan asli dan uji, status rantai yang dihitung ulang tiap halaman dibuka, jumlah jangkar Solana devnet dengan tautan transaksi terakhir | `lib/statistik.ts` |
+| Walkthrough | Video direkam ulang di produksi, dimuat setelah tombol putar ditekan | `components/landing/VideoPanduan.tsx` |
+| Coba satu pertanyaan | 7 jenis pertanyaan yang bisa dijawab, data tersimpan dan sidik jari SHA-256 tampil langsung; tab bisa dipindah dengan panah | `components/landing/GaleriPertanyaan.tsx`, `bukti/08_galeri_pertanyaan.png` |
+| Perbandingan | Formulir online biasa dibanding Tallyseal, 6 baris | `app/page.tsx` |
+| Teruji | 4 hasil uji, masing-masing bertaut ke skrip atau berkas buktinya | `bukti/09_teruji_faq.png` |
+| FAQ | 5 pertanyaan: dompet kripto, hapus tanggapan, ubah pertanyaan, data responden, biaya | `app/page.tsx` |
+| Gerak | Bagian muncul saat digulir; tumpukan 3D miring mengikuti kursor; mati otomatis bila `prefers-reduced-motion` | `components/landing/Gerak.tsx` |
+| Dasbor | Sapaan sesuai jam dan nama, ringkasan formulir aktif, yang menerima tanggapan, dan jumlah tanggapan | `app/dasbor/page.tsx` |
+
+Uji otomatis landing: `docs/uji_landing.py`, Chromium, Firefox, dan WebKit, desktop dan HP: 109/109 lulus (`bukti/uji_landing_baru.json`). Uji lintas browser lama tetap 40/40, uji hak akses tetap 7/7.
+
+Catatan teknis: elemen `<video>` membuat WebKit (Playwright, Windows) menunggu `document.fonts.ready` tanpa henti, sehingga tangkapan layar macet. Karena itu video baru dipasang setelah tombol putar ditekan.

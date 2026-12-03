@@ -14,6 +14,10 @@ export default async function Beranda({ searchParams }: { searchParams: { q?: st
   const q = (searchParams.q || "").toLowerCase().trim();
   let daftar = await daftarForm(u.id);
   const terbuka = (f: (typeof daftar)[number]) => f.status !== "arsip" && !!f.versi_terbit && { ...PENGATURAN_AWAL, ...f.pengaturan }.menerima;
+  const ringkas = { form: daftar.filter((f) => f.status !== "arsip").length, buka: daftar.filter(terbuka).length, tanggapan: daftar.reduce((a, f) => a + f.jumlah, 0) };
+  const jam = Number(new Date().toLocaleString("en-GB", { hour: "2-digit", hour12: false, timeZone: "Asia/Makassar" }));
+  const salam = jam < 11 ? t("Good morning", "Selamat pagi") : jam < 15 ? t("Good afternoon", "Selamat siang") : jam < 19 ? t("Good afternoon", "Selamat sore") : t("Good evening", "Selamat malam");
+  const nama = (u.nama || "").trim().split(/\s+/)[0];
   if (q) daftar = daftar.filter((f) => (f.judul || "").toLowerCase().includes(q) || f.slug.includes(q));
   const st = searchParams.status || "aktif";
   daftar = daftar.filter((f) => (st === "arsip" ? f.status === "arsip" : st === "semua" ? true : f.status !== "arsip"));
@@ -27,8 +31,17 @@ export default async function Beranda({ searchParams }: { searchParams: { q?: st
   ];
   return (
     <div className="lebar-isi">
+      <section className="sapa-dasbor">
+        <h1 className="judul-halaman">{salam}{nama ? `, ${nama}` : ""}.</h1>
+        <p className="redup">{ringkas.tanggapan ? t(`Your forms have collected ${ringkas.tanggapan} responses so far. Every one of them is sealed.`, `Formulir Anda sudah mengumpulkan ${ringkas.tanggapan} tanggapan. Semuanya sudah disegel.`) : t("Pick a template below, share the link, and the first sealed response will show up here.", "Pilih template di bawah, bagikan tautannya, dan tanggapan bersegel pertama akan muncul di sini.")}</p>
+        <div className="ringkas-dasbor">
+          <div><b className="tnum">{ringkas.form}</b><span>{t("active forms", "formulir aktif")}</span></div>
+          <div><b className="tnum">{ringkas.buka}</b><span>{t("accepting responses", "menerima tanggapan")}</span></div>
+          <div><b className="tnum">{ringkas.tanggapan}</b><span>{t("real responses", "tanggapan asli")}</span></div>
+        </div>
+      </section>
       <section className="bagian-dasbor">
-        <h1 className="judul-halaman">{t("Start a new form", "Mulai formulir baru")}</h1>
+        <h2>{t("Start a new form", "Mulai formulir baru")}</h2>
         <BuatForm csrf={tokenCsrf()} template={template} bahasa={b} />
       </section>
       <section className="bagian-dasbor">
