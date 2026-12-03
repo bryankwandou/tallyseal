@@ -213,7 +213,7 @@ export default function Formulir({ skema, slug, bahasa, uji = false, pratinjau =
               <dt>{k.nomorUrut}</dt><dd className="mono">{bukti.rantai === "uji" ? "uji · " : ""}#{bukti.urut}</dd>
               <dt>{k.sidikJari}</dt><dd className="mono pecah">{bukti.hash_isi}</dd>
               <dt>{k.hashRantai}</dt><dd className="mono pecah">{bukti.hash_rantai}</dd>
-              {bukti.jangkar && (
+              {bukti.jangkar && bukti.jangkar.status !== "nonaktif" && (
                 <>
                   <dt>{k.jangkar}</dt>
                   <dd>{bukti.jangkar.signature
