@@ -65,10 +65,10 @@ export default async function Beranda({ searchParams }: { searchParams: { lang?:
             <h1>{t("Questionnaires people actually finish, with answers nobody can quietly change.", "Kuesioner yang enak diisi, dengan jawaban yang tidak bisa diubah diam-diam.")}</h1>
             <p className="hero-sub">{t("Make a form the way you already know, share the link, and collect answers. Every answer is sealed the moment it arrives, so your examiner can check the data for themselves.", "Buat formulir seperti biasa, bagikan tautannya, lalu kumpulkan jawaban. Setiap jawaban langsung disegel saat masuk, sehingga penguji bisa memeriksa sendiri keaslian datanya.")}</p>
             <div className="baris-tombol">
-              <a className="tombol-utama besar" href={`/f/${SLUG_SUS}`}>{t("Fill in the SUS questionnaire", "Isi kuesioner SUS")}</a>
-              <a className="tombol-kedua besar" href={`/v/${SLUG_SUS}`}>{t("Open the check page", "Buka halaman pemeriksaan")}</a>
+              <a className="tombol-utama besar" href="/daftar">{t("Create your own form", "Buat formulir sendiri")}</a>
+              <a className="tombol-kedua besar" href={`/f/${SLUG_SUS}?uji=1`}>{t("Try a demo form", "Coba formulir demo")}</a>
             </div>
-            <p className="catatan-hero redup kecil">{t("About 3 minutes. 10 statements, answered on a 1 to 5 scale.", "Sekitar 3 menit. 10 pernyataan, dijawab dengan skala 1 sampai 5.")}</p>
+            <p className="catatan-hero redup kecil">{t("Free, no card. The demo is a 10-item SUS questionnaire; demo answers go to a separate test chain and are never counted.", "Gratis, tanpa kartu. Demo berupa kuesioner SUS 10 butir; jawaban demo masuk rantai uji terpisah dan tidak pernah dihitung.")} <a href={`/v/${SLUG_SUS}`}>{t("See its check page", "Lihat halaman pemeriksaannya")}</a></p>
           </div>
           <div className="panggung-3d" aria-hidden="true">
             <div className="miring-3d">
@@ -91,8 +91,8 @@ export default async function Beranda({ searchParams }: { searchParams: { lang?:
         </section>
 
         {st && (
-          <section className="pita-angka" aria-label={t("Live numbers from the SUS questionnaire", "Angka langsung dari kuesioner SUS")} data-rv>
-            <div><b className="tnum">{st.nyata}</b><span>{t("real responses on the SUS form", "tanggapan asli di formulir SUS")}</span></div>
+          <section className="pita-angka" aria-label={t("Live numbers from the example SUS questionnaire", "Angka langsung dari kuesioner SUS contoh")} data-rv>
+            <div><b className="tnum">{st.nyata}</b><span>{t("real responses on the example SUS form", "tanggapan asli di formulir SUS contoh")}</span></div>
             <div><b className="tnum">{st.uji}</b><span>{t("test responses, kept on a separate chain", "tanggapan uji, di rantai terpisah")}</span></div>
             <div><b className={st.status === "UTUH" ? "angka-utuh" : "angka-rusak"}>{st.status === "UTUH" ? t("INTACT", "UTUH") : t("BROKEN", "RUSAK")}</b><span>{t("chain status, recalculated for this page", "status rantai, dihitung ulang untuk halaman ini")}</span></div>
             <div><b className="tnum">{st.jangkar}</b><span>{st.signatureTerakhir

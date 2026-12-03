@@ -241,6 +241,7 @@ export default function Formulir({ skema, slug, bahasa, uji = false, pratinjau =
     <div className="halaman-form" style={gaya} ref={atas}>
       <div className="kolom-form">
         {pratinjau && <p className="catatan-pratinjau" role="status">{k.pratinjau}</p>}
+        {uji && !pratinjau && <p className="catatan-pratinjau" role="status">{k.modeUji}</p>}
         {kartuJudul}
         {totalHalaman > 1 && (
           <div className="progres" role="progressbar" aria-label={k.halaman(riwayat.length + 1, totalHalaman)} aria-valuemin={1} aria-valuemax={totalHalaman} aria-valuenow={riwayat.length + 1}>

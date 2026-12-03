@@ -1,0 +1,37 @@
+[
+ {
+  "nama": "Daftar akun lalu masuk dasbor",
+  "lulus": true,
+  "info": "https://tallyseal.vercel.app/dasbor"
+ },
+ {
+  "nama": "Dasbor akun baru kosong (bukan formulir orang lain)",
+  "lulus": true,
+  "info": ""
+ },
+ {
+  "nama": "Template membuka editor formulir milik sendiri",
+  "lulus": true,
+  "info": "https://tallyseal.vercel.app/dasbor/f/frm_mx7ph1lv21abc8f57985/edit"
+ },
+ {
+  "nama": "Terbitkan menghasilkan tautan publik sendiri",
+  "lulus": true,
+  "info": "/f/kuesioner-system-usability-scale-sus-kd9y"
+ },
+ {
+  "nama": "Tautan publik menampilkan judul baru",
+  "lulus": true,
+  "info": ""
+ },
+ {
+  "nama": "Judul bisa diganti lagi dan terbit sebagai versi 2",
+  "lulus": true,
+  "info": ""
+ },
+ {
+  "nama": "Formulir baru muncul di daftar dasbor",
+  "lulus": true,
+  "info": ""
+ }
+]
