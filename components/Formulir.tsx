@@ -243,7 +243,7 @@ export default function Formulir({ skema, slug, bahasa, uji = false, pratinjau =
         {pratinjau && <p className="catatan-pratinjau" role="status">{k.pratinjau}</p>}
         {kartuJudul}
         {totalHalaman > 1 && (
-          <div className="progres" aria-label={k.halaman(riwayat.length + 1, totalHalaman)}>
+          <div className="progres" role="progressbar" aria-label={k.halaman(riwayat.length + 1, totalHalaman)} aria-valuemin={1} aria-valuemax={totalHalaman} aria-valuenow={riwayat.length + 1}>
             <div className="progres-isi" style={{ width: `${Math.round(((riwayat.length + 1) / (riwayat.length + 1 + (terakhir ? 0 : 1))) * 100)}%` }} />
           </div>
         )}

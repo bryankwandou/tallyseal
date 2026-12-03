@@ -432,3 +432,13 @@ body { top: 0 !important; }
 @keyframes cap-3d { 0%, 40% { transform: translateZ(40px) rotate(-12deg) scale(1); } 55% { transform: translateZ(60px) rotate(-4deg) scale(1.08); } 100% { transform: translateZ(40px) rotate(-12deg) scale(1); } }
 @media (prefers-reduced-motion: reduce) { .tumpuk-3d, .segel-3d { animation: none !important; } }
 @media (max-width: 900px) { .panggung-3d { min-height: 320px; } .tumpuk-3d { height: 300px; } }
+
+/* Lembar belakang 3D menjorok ke kanan; dipotong tanpa merusak header sticky. */
+.landing { overflow-x: clip; }
+@media (max-width: 560px) { .l-belakang { transform: translateZ(-90px) translate(14px, -26px) rotate(4deg); } .l-tengah { transform: translateZ(-45px) translate(7px, -12px) rotate(2deg); } }
+
+/* Warna tema formulir biasanya gelap; di mode gelap teks berwarna tema dicerahkan agar kontras minimal 4.5:1. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .halaman-form .tautan, :root:not([data-theme="light"]) .halaman-form .tombol-kedua { color: color-mix(in srgb, var(--tema, var(--aksen)) 45%, #fff); }
+}
+:root[data-theme="dark"] .halaman-form .tautan, :root[data-theme="dark"] .halaman-form .tombol-kedua { color: color-mix(in srgb, var(--tema, var(--aksen)) 45%, #fff); }

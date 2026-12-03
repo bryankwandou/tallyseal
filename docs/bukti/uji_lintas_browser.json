@@ -1,0 +1,242 @@
+[
+ {
+  "browser": "firefox",
+  "uji": "desktop: landing dimuat",
+  "lulus": true,
+  "info": "status 200"
+ },
+ {
+  "browser": "firefox",
+  "uji": "desktop: tanpa gulir horizontal",
+  "lulus": true,
+  "info": ""
+ },
+ {
+  "browser": "firefox",
+  "uji": "desktop: animasi 3D ada",
+  "lulus": true,
+  "info": ""
+ },
+ {
+  "browser": "firefox",
+  "uji": "desktop: toggle tema",
+  "lulus": true,
+  "info": "dark"
+ },
+ {
+  "browser": "firefox",
+  "uji": "desktop: pemilih bahasa",
+  "lulus": true,
+  "info": "206 bahasa"
+ },
+ {
+  "browser": "firefox",
+  "uji": "desktop: formulir SUS dimuat",
+  "lulus": true,
+  "info": "status 200"
+ },
+ {
+  "browser": "firefox",
+  "uji": "desktop: kotak persetujuan bisa dicentang",
+  "lulus": true,
+  "info": ""
+ },
+ {
+  "browser": "firefox",
+  "uji": "desktop: isian teks bisa diketik",
+  "lulus": true,
+  "info": ""
+ },
+ {
+  "browser": "firefox",
+  "uji": "desktop: halaman pemeriksaan UTUH",
+  "lulus": true,
+  "info": "status 200"
+ },
+ {
+  "browser": "firefox",
+  "uji": "desktop: tanpa galat JavaScript",
+  "lulus": true,
+  "info": ""
+ },
+ {
+  "browser": "firefox",
+  "uji": "hp: landing dimuat",
+  "lulus": true,
+  "info": "status 200"
+ },
+ {
+  "browser": "firefox",
+  "uji": "hp: tanpa gulir horizontal",
+  "lulus": true,
+  "info": ""
+ },
+ {
+  "browser": "firefox",
+  "uji": "hp: animasi 3D ada",
+  "lulus": true,
+  "info": ""
+ },
+ {
+  "browser": "firefox",
+  "uji": "hp: toggle tema",
+  "lulus": true,
+  "info": "dark"
+ },
+ {
+  "browser": "firefox",
+  "uji": "hp: pemilih bahasa",
+  "lulus": true,
+  "info": "206 bahasa"
+ },
+ {
+  "browser": "firefox",
+  "uji": "hp: formulir SUS dimuat",
+  "lulus": true,
+  "info": "status 200"
+ },
+ {
+  "browser": "firefox",
+  "uji": "hp: kotak persetujuan bisa dicentang",
+  "lulus": true,
+  "info": ""
+ },
+ {
+  "browser": "firefox",
+  "uji": "hp: isian teks bisa diketik",
+  "lulus": true,
+  "info": ""
+ },
+ {
+  "browser": "firefox",
+  "uji": "hp: halaman pemeriksaan UTUH",
+  "lulus": true,
+  "info": "status 200"
+ },
+ {
+  "browser": "firefox",
+  "uji": "hp: tanpa galat JavaScript",
+  "lulus": true,
+  "info": ""
+ },
+ {
+  "browser": "webkit",
+  "uji": "desktop: landing dimuat",
+  "lulus": true,
+  "info": "status 200"
+ },
+ {
+  "browser": "webkit",
+  "uji": "desktop: tanpa gulir horizontal",
+  "lulus": true,
+  "info": ""
+ },
+ {
+  "browser": "webkit",
+  "uji": "desktop: animasi 3D ada",
+  "lulus": true,
+  "info": ""
+ },
+ {
+  "browser": "webkit",
+  "uji": "desktop: toggle tema",
+  "lulus": true,
+  "info": "dark"
+ },
+ {
+  "browser": "webkit",
+  "uji": "desktop: pemilih bahasa",
+  "lulus": true,
+  "info": "206 bahasa"
+ },
+ {
+  "browser": "webkit",
+  "uji": "desktop: formulir SUS dimuat",
+  "lulus": true,
+  "info": "status 200"
+ },
+ {
+  "browser": "webkit",
+  "uji": "desktop: kotak persetujuan bisa dicentang",
+  "lulus": true,
+  "info": ""
+ },
+ {
+  "browser": "webkit",
+  "uji": "desktop: isian teks bisa diketik",
+  "lulus": true,
+  "info": ""
+ },
+ {
+  "browser": "webkit",
+  "uji": "desktop: halaman pemeriksaan UTUH",
+  "lulus": true,
+  "info": "status 200"
+ },
+ {
+  "browser": "webkit",
+  "uji": "desktop: tanpa galat JavaScript",
+  "lulus": true,
+  "info": ""
+ },
+ {
+  "browser": "webkit",
+  "uji": "hp: landing dimuat",
+  "lulus": true,
+  "info": "status 200"
+ },
+ {
+  "browser": "webkit",
+  "uji": "hp: tanpa gulir horizontal",
+  "lulus": true,
+  "info": ""
+ },
+ {
+  "browser": "webkit",
+  "uji": "hp: animasi 3D ada",
+  "lulus": true,
+  "info": ""
+ },
+ {
+  "browser": "webkit",
+  "uji": "hp: toggle tema",
+  "lulus": true,
+  "info": "dark"
+ },
+ {
+  "browser": "webkit",
+  "uji": "hp: pemilih bahasa",
+  "lulus": true,
+  "info": "206 bahasa"
+ },
+ {
+  "browser": "webkit",
+  "uji": "hp: formulir SUS dimuat",
+  "lulus": true,
+  "info": "status 200"
+ },
+ {
+  "browser": "webkit",
+  "uji": "hp: kotak persetujuan bisa dicentang",
+  "lulus": true,
+  "info": ""
+ },
+ {
+  "browser": "webkit",
+  "uji": "hp: isian teks bisa diketik",
+  "lulus": true,
+  "info": ""
+ },
+ {
+  "browser": "webkit",
+  "uji": "hp: halaman pemeriksaan UTUH",
+  "lulus": true,
+  "info": "status 200"
+ },
+ {
+  "browser": "webkit",
+  "uji": "hp: tanpa galat JavaScript",
+  "lulus": true,
+  "info": ""
+ }
+]

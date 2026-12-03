@@ -92,7 +92,7 @@ Status: **Ya** = terpenuhi dan sudah dicek; **Belum** = belum terpenuhi atau bel
 | 57 | Navigasi punya label | Ya | `aria-label="Main"` |
 | 58 | Daftar bahasa berperan listbox | Ya | `role="listbox"` dan `aria-selected` |
 | 59 | Kontras teks redup memadai | Ya | `--teks-2` #5c5249 di atas krem |
-| 60 | Audit pembaca layar penuh (NVDA/VoiceOver) | Belum | Belum diuji dengan pembaca layar sungguhan |
+| 60 | Audit pembaca layar penuh (NVDA/VoiceOver) | Belum | Pemeriksaan otomatis axe/Lighthouse: aksesibilitas 100 (landing dan formulir); uji dengan pembaca layar sungguhan belum dilakukan |
 
 ## G. Animasi
 
@@ -146,12 +146,12 @@ Status: **Ya** = terpenuhi dan sudah dicek; **Belum** = belum terpenuhi atau bel
 | 91 | Diuji di Chromium desktop | Ya | Tangkapan 01–07 |
 | 92 | Diuji di lebar HP | Ya | 390×844 |
 | 93 | Diuji di mode gelap | Ya | 04 |
-| 94 | Diuji di Firefox | Belum | Drive C tinggal 134 MB, browser uji tidak bisa dipasang |
-| 95 | Diuji di Safari/WebKit | Belum | Alasan sama dengan nomor 94 |
-| 96 | Skor Lighthouse diukur | Belum | Belum diukur |
+| 94 | Diuji di Firefox | Ya | `docs/uji_lintas_browser.py`: desktop dan HP lulus, tangkapan `bukti/lintas_firefox_*` |
+| 95 | Diuji di Safari/WebKit | Ya | Mesin WebKit (Playwright) desktop dan HP lulus, tangkapan `bukti/lintas_webkit_*`; total 40/40 lulus (`bukti/uji_lintas_browser.json`) |
+| 96 | Skor Lighthouse diukur | Ya | Landing: kinerja 88, aksesibilitas 100, praktik terbaik 100, SEO 100. Formulir (terang/gelap): kinerja 98/92, aksesibilitas 100, praktik terbaik 100, SEO 60 karena formulir sengaja `noindex` |
 | 97 | Video walkthrough | Ya | `docs/walkthrough.webm` (Playwright, produksi) |
 | 98 | Tangkapan layar bukti | Ya | `docs/bukti/01–07` |
 | 99 | README menjelaskan cara verifikasi | Ya | README repo |
 | 100 | Laporan audit ini disimpan di repo | Ya | `docs/AUDIT-DESAIN-100.md` |
 
-Hasil: 96 Ya, 4 Belum (nomor 60, 94, 95, dan 96).
+Hasil: 99 Ya, 1 Belum (nomor 60: uji dengan pembaca layar sungguhan).
