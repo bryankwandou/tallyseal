@@ -1,0 +1,22 @@
+[package]
+name = "tallyseal-anchor"
+version = "0.1.0"
+description = "Records Tallyseal response hashes on Solana devnet. Built with Pinocchio."
+edition = "2021"
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "tallyseal_anchor"
+
+[dependencies]
+pinocchio = { version = "=0.11.2", default-features = false }
+
+[profile.release]
+overflow-checks = true
+lto = "fat"
+codegen-units = 1
+opt-level = "z"
+strip = true
+
+[workspace]
