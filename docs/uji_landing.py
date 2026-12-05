@@ -17,8 +17,11 @@ def gulir_habis(page):
     page.wait_for_timeout(1500)
 
 with sync_playwright() as p:
+    pilih = sys.argv[2].split(",") if len(sys.argv) > 2 else ["chromium", "firefox", "webkit"]
     for nama_b, jenis in [("chromium", p.chromium), ("firefox", p.firefox), ("webkit", p.webkit)]:
-        b = jenis.launch(executable_path=os.path.join(os.environ["LOCALAPPDATA"], "ms-playwright", "chromium_headless_shell-1228", "chrome-headless-shell-win64", "chrome-headless-shell.exe")) if nama_b == "chromium" else jenis.launch()
+        if nama_b not in pilih:
+            continue
+        b =jenis.launch(executable_path=os.path.join(os.environ["LOCALAPPDATA"], "ms-playwright", "chromium_headless_shell-1228", "chrome-headless-shell-win64", "chrome-headless-shell.exe")) if nama_b == "chromium" else jenis.launch()
         for ukuran, vp in [("desktop", {"width": 1366, "height": 860}), ("hp", {"width": 390, "height": 844})]:
             ctx = b.new_context(viewport=vp)
             page = ctx.new_page()

@@ -21,13 +21,27 @@ function cek(nama, lulus, info) { hasil.push({ nama, lulus, info }); console.log
 const A = await daftar("a");
 const B = await daftar("b");
 async function csrfDari(kuki) {
-  const html = await (await panggil(kuki, "/dasbor")).text();
-  const m = html.match(/csrf[\\"]*:[\\"]*([0-9a-f]{40})/);
-  if (!m) throw new Error("token CSRF tidak ditemukan di /dasbor");
-  return m[1];
+  for (let i = 0; i < 4; i++) {
+    const html = await (await panggil(kuki, "/dasbor")).text();
+    const m = html.match(/csrf[\\"]*:[\\"]*([0-9a-f]{40})/);
+    if (m) return m[1];
+    await new Promise((r) => setTimeout(r, 3000));
+  }
+  throw new Error("token CSRF tidak ditemukan di /dasbor");
 }
 const csrfA = await csrfDari(A);
 const csrfB = await csrfDari(B);
+let dibersihkan = false;
+async function bersihkan() {
+  if (dibersihkan) return;
+  dibersihkan = true;
+  for (const [kuki, csrf, label] of [[A, csrfA, "A"], [B, csrfB, "B"]]) {
+    const r = await panggil(kuki, "/api/auth/profil", { method: "DELETE", headers: { "x-csrf": csrf }, body: JSON.stringify({ sandi: `sandi-uji-${acak}-panjang` }) });
+    const sesudah = await panggil(kuki, "/dasbor");
+    cek(`Akun uji ${label} terhapus dan sesinya mati`, r.ok && sesudah.status >= 300 && sesudah.status < 400, `hapus ${r.status}, dasbor ${sesudah.status}`);
+  }
+}
+process.on("uncaughtException", async (e) => { console.error(e); await bersihkan().catch(() => {}); process.exit(1); });
 const buat = await panggil(A, "/api/form", { method: "POST", headers: { "x-csrf": csrfA }, body: JSON.stringify({ template: "sus" }) });
 const { id } = await buat.json();
 cek("A membuat formulir", buat.ok && !!id, `status ${buat.status}, id ${id}`);
@@ -48,11 +62,7 @@ r = await panggil(B, `/api/form/${id}`, { method: "POST", headers: { "x-csrf": c
 cek("B tidak dapat menghapus formulir A", r.status === 404, `status ${r.status}`);
 
 // Bersihkan: kedua akun uji menghapus dirinya sendiri lewat fitur "Hapus akun".
-for (const [kuki, csrf, label] of [[A, csrfA, "A"], [B, csrfB, "B"]]) {
-  r = await panggil(kuki, "/api/auth/profil", { method: "DELETE", headers: { "x-csrf": csrf }, body: JSON.stringify({ sandi: `sandi-uji-${acak}-panjang` }) });
-  const sesudah = await panggil(kuki, "/dasbor");
-  cek(`Akun uji ${label} terhapus dan sesinya mati`, r.ok && sesudah.status >= 300 && sesudah.status < 400, `hapus ${r.status}, dasbor ${sesudah.status}`);
-}
+await bersihkan();
 r = await panggil("", `/api/form/${id}`);
 cek("Formulir A ikut hilang setelah akunnya dihapus", r.status === 404 || r.status === 401, `status ${r.status}`);
 

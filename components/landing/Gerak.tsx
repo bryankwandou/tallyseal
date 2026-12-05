@@ -7,12 +7,16 @@ export default function Gerak() {
   useEffect(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
     const akar = document.documentElement;
+    // Yang sudah terlihat atau sudah terlewati saat skrip siap tidak pernah disembunyikan lagi
+    // (pengunjung bisa sudah menggulir sebelum halaman selesai dimuat).
+    const semua = Array.from(document.querySelectorAll("[data-rv]"));
+    semua.forEach((x) => { if (x.getBoundingClientRect().top < innerHeight) x.classList.add("rv-tampil"); });
     akar.classList.add("rv-siap");
     const io = new IntersectionObserver(
       (es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("rv-tampil"); io.unobserve(e.target); } }),
       { rootMargin: "0px 0px -6% 0px" },
     );
-    document.querySelectorAll("[data-rv]").forEach((x) => io.observe(x));
+    semua.forEach((x) => { if (!x.classList.contains("rv-tampil")) io.observe(x); });
     // Pengaman: bagian yang terlewati (misalnya lompat lewat tautan menu) tetap ditampilkan.
     let antre = 0;
     const susul = () => {

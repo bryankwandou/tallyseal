@@ -1,370 +1,5 @@
 [
  {
-  "nama": "chromium_desktop: tanpa galat konsol",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "chromium_desktop: tidak bisa digulir ke samping",
-  "lulus": true,
-  "info": "[1366, 1366]"
- },
- {
-  "nama": "chromium_desktop: semua bagian tampil setelah digulir",
-  "lulus": true,
-  "info": "0 masih tersembunyi"
- },
- {
-  "nama": "chromium_desktop: ada #cara",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "chromium_desktop: ada #video",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "chromium_desktop: ada #coba",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "chromium_desktop: ada #bukti",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "chromium_desktop: ada #banding",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "chromium_desktop: ada #template",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "chromium_desktop: ada #teruji",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "chromium_desktop: ada #tanya",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "chromium_desktop: ada .pita-angka",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "chromium_desktop: skala mengubah sidik jari",
-  "lulus": true,
-  "info": "6d2b2bad -> 79f2b983"
- },
- {
-  "nama": "chromium_desktop: isian singkat tersimpan",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "chromium_desktop: tab bisa dipindah dengan panah",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "chromium_desktop: demo memutus segel",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "chromium_desktop: tombol putar memasang video",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "chromium_desktop: FAQ terbuka",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "chromium_desktop: tumpukan 3D miring mengikuti kursor",
-  "lulus": true,
-  "info": "7.20deg"
- },
- {
-  "nama": "chromium_hp: tanpa galat konsol",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "chromium_hp: tidak bisa digulir ke samping",
-  "lulus": true,
-  "info": "[390, 390]"
- },
- {
-  "nama": "chromium_hp: semua bagian tampil setelah digulir",
-  "lulus": true,
-  "info": "0 masih tersembunyi"
- },
- {
-  "nama": "chromium_hp: ada #cara",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "chromium_hp: ada #video",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "chromium_hp: ada #coba",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "chromium_hp: ada #bukti",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "chromium_hp: ada #banding",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "chromium_hp: ada #template",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "chromium_hp: ada #teruji",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "chromium_hp: ada #tanya",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "chromium_hp: ada .pita-angka",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "chromium_hp: skala mengubah sidik jari",
-  "lulus": true,
-  "info": "6d2b2bad -> 79f2b983"
- },
- {
-  "nama": "chromium_hp: isian singkat tersimpan",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "chromium_hp: tab bisa dipindah dengan panah",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "chromium_hp: demo memutus segel",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "chromium_hp: tombol putar memasang video",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "chromium_hp: FAQ terbuka",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "firefox_desktop: tanpa galat konsol",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "firefox_desktop: tidak bisa digulir ke samping",
-  "lulus": true,
-  "info": "[1366, 1366]"
- },
- {
-  "nama": "firefox_desktop: semua bagian tampil setelah digulir",
-  "lulus": true,
-  "info": "0 masih tersembunyi"
- },
- {
-  "nama": "firefox_desktop: ada #cara",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "firefox_desktop: ada #video",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "firefox_desktop: ada #coba",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "firefox_desktop: ada #bukti",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "firefox_desktop: ada #banding",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "firefox_desktop: ada #template",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "firefox_desktop: ada #teruji",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "firefox_desktop: ada #tanya",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "firefox_desktop: ada .pita-angka",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "firefox_desktop: skala mengubah sidik jari",
-  "lulus": true,
-  "info": "6d2b2bad -> 79f2b983"
- },
- {
-  "nama": "firefox_desktop: isian singkat tersimpan",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "firefox_desktop: tab bisa dipindah dengan panah",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "firefox_desktop: demo memutus segel",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "firefox_desktop: tombol putar memasang video",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "firefox_desktop: FAQ terbuka",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "firefox_hp: tanpa galat konsol",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "firefox_hp: tidak bisa digulir ke samping",
-  "lulus": true,
-  "info": "[390, 390]"
- },
- {
-  "nama": "firefox_hp: semua bagian tampil setelah digulir",
-  "lulus": true,
-  "info": "0 masih tersembunyi"
- },
- {
-  "nama": "firefox_hp: ada #cara",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "firefox_hp: ada #video",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "firefox_hp: ada #coba",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "firefox_hp: ada #bukti",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "firefox_hp: ada #banding",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "firefox_hp: ada #template",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "firefox_hp: ada #teruji",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "firefox_hp: ada #tanya",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "firefox_hp: ada .pita-angka",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "firefox_hp: skala mengubah sidik jari",
-  "lulus": true,
-  "info": "6d2b2bad -> 79f2b983"
- },
- {
-  "nama": "firefox_hp: isian singkat tersimpan",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "firefox_hp: tab bisa dipindah dengan panah",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "firefox_hp: demo memutus segel",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "firefox_hp: tombol putar memasang video",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "firefox_hp: FAQ terbuka",
-  "lulus": true,
-  "info": ""
- },
- {
   "nama": "webkit_desktop: tanpa galat konsol",
   "lulus": true,
   "info": ""
@@ -380,6 +15,16 @@
   "info": "0 masih tersembunyi"
  },
  {
+  "nama": "webkit_desktop: ada #produk",
+  "lulus": true,
+  "info": ""
+ },
+ {
+  "nama": "webkit_desktop: ada #fitur",
+  "lulus": true,
+  "info": ""
+ },
+ {
   "nama": "webkit_desktop: ada #cara",
   "lulus": true,
   "info": ""
@@ -390,22 +35,12 @@
   "info": ""
  },
  {
-  "nama": "webkit_desktop: ada #coba",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "webkit_desktop: ada #bukti",
+  "nama": "webkit_desktop: ada #template",
   "lulus": true,
   "info": ""
  },
  {
   "nama": "webkit_desktop: ada #banding",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "webkit_desktop: ada #template",
   "lulus": true,
   "info": ""
  },
@@ -420,27 +55,27 @@
   "info": ""
  },
  {
-  "nama": "webkit_desktop: ada .pita-angka",
+  "nama": "webkit_desktop: ada .pita-fakta",
   "lulus": true,
   "info": ""
  },
  {
-  "nama": "webkit_desktop: skala mengubah sidik jari",
-  "lulus": true,
-  "info": "6d2b2bad -> 79f2b983"
- },
- {
-  "nama": "webkit_desktop: isian singkat tersimpan",
+  "nama": "webkit_desktop: tanpa formulir demo di halaman depan",
   "lulus": true,
   "info": ""
  },
  {
-  "nama": "webkit_desktop: tab bisa dipindah dengan panah",
+  "nama": "webkit_desktop: tanpa tautan ke formulir orang lain",
   "lulus": true,
   "info": ""
  },
  {
-  "nama": "webkit_desktop: demo memutus segel",
+  "nama": "webkit_desktop: 4 layar produk termuat",
+  "lulus": true,
+  "info": "[]"
+ },
+ {
+  "nama": "webkit_desktop: tombol utama menuju pendaftaran",
   "lulus": true,
   "info": ""
  },
@@ -466,8 +101,18 @@
  },
  {
   "nama": "webkit_hp: semua bagian tampil setelah digulir",
+  "lulus": false,
+  "info": "48 masih tersembunyi"
+ },
+ {
+  "nama": "webkit_hp: ada #produk",
   "lulus": true,
-  "info": "0 masih tersembunyi"
+  "info": ""
+ },
+ {
+  "nama": "webkit_hp: ada #fitur",
+  "lulus": true,
+  "info": ""
  },
  {
   "nama": "webkit_hp: ada #cara",
@@ -480,22 +125,12 @@
   "info": ""
  },
  {
-  "nama": "webkit_hp: ada #coba",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "webkit_hp: ada #bukti",
+  "nama": "webkit_hp: ada #template",
   "lulus": true,
   "info": ""
  },
  {
   "nama": "webkit_hp: ada #banding",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "webkit_hp: ada #template",
   "lulus": true,
   "info": ""
  },
@@ -510,27 +145,27 @@
   "info": ""
  },
  {
-  "nama": "webkit_hp: ada .pita-angka",
+  "nama": "webkit_hp: ada .pita-fakta",
   "lulus": true,
   "info": ""
  },
  {
-  "nama": "webkit_hp: skala mengubah sidik jari",
-  "lulus": true,
-  "info": "6d2b2bad -> 79f2b983"
- },
- {
-  "nama": "webkit_hp: isian singkat tersimpan",
+  "nama": "webkit_hp: tanpa formulir demo di halaman depan",
   "lulus": true,
   "info": ""
  },
  {
-  "nama": "webkit_hp: tab bisa dipindah dengan panah",
+  "nama": "webkit_hp: tanpa tautan ke formulir orang lain",
   "lulus": true,
   "info": ""
  },
  {
-  "nama": "webkit_hp: demo memutus segel",
+  "nama": "webkit_hp: 4 layar produk termuat",
+  "lulus": true,
+  "info": "[]"
+ },
+ {
+  "nama": "webkit_hp: tombol utama menuju pendaftaran",
   "lulus": true,
   "info": ""
  },
@@ -541,7 +176,7 @@
  },
  {
   "nama": "webkit_hp: FAQ terbuka",
-  "lulus": true,
+  "lulus": false,
   "info": ""
  }
 ]

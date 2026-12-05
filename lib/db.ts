@@ -67,11 +67,13 @@ async function migrasi() {
 /** Pembersihan sekali jalan: akun uji otomatis (uji-*@example.com) dan formulir uji yang dulu tertinggal di produksi. */
 export async function bersihkanSisaUji(hapusAkun: (id: string) => Promise<void>) {
   const q = sql();
-  const sudah = await q`SELECT 1 FROM ts_meta WHERE kunci = 'bersih_uji_v2'`;
-  if (sudah.length) return;
-  const akun = await q`SELECT id FROM ts_pengguna WHERE email LIKE 'uji-%@example.com' AND peran <> 'super'`;
+  // Paling banyak sekali sehari: akun uji otomatis (uji-*@example.com) yang berumur lebih dari satu jam dihapus.
+  const kunci = "bersih_uji_" + new Date().toISOString().slice(0, 10);
+  const klaim = await q`INSERT INTO ts_meta (kunci, nilai) VALUES (${kunci}, 'jalan') ON CONFLICT (kunci) DO NOTHING RETURNING kunci`;
+  if (!klaim.length) return;
+  const akun = await q`SELECT id FROM ts_pengguna WHERE email LIKE 'uji-%@example.com' AND peran NOT IN ('super', 'dihapus') AND dibuat < now() - interval '1 hour'`;
   for (const a of akun) await hapusAkun(a.id as string);
-  await q`INSERT INTO ts_meta (kunci, nilai) VALUES ('bersih_uji_v2', ${String(akun.length)}) ON CONFLICT (kunci) DO NOTHING`;
+  await q`UPDATE ts_meta SET nilai = ${String(akun.length)}, waktu = now() WHERE kunci = ${kunci}`;
 }
 
 export const idBaru = (awal: string) =>
