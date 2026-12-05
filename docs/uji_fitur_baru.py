@@ -77,7 +77,8 @@ with sync_playwright() as p:
 
         pg.goto(U + f"/dasbor/f/{fid}/tanggapan", wait_until="networkidle")
         isi = pg.content()
-        cek("Ringkasan menampilkan NPS", "NPS +100" in isi)
+        nps = pg.locator(".nps").inner_text() if pg.locator(".nps").count() else ""
+        cek("Ringkasan menampilkan NPS", "NPS +100" in nps and "Promoters (9–10) 1" in nps, nps.replace("\n", " "))
         sel = pg.locator("table.tabel-data tbody tr").first.inner_text()
         cek("Ringkasan peringkat: Beta di urutan pertama", sel.startswith("Beta"), sel.replace("\t", " | "))
         pg.goto(U + f"/dasbor/f/{fid}/tanggapan?tampil=individual&i=1", wait_until="networkidle")

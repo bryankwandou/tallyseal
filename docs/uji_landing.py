@@ -53,6 +53,24 @@ with sync_playwright() as p:
             cek(f"{tag}: tombol putar memasang video", page.locator("#video video").count() == 1)
             page.locator(".daftar-tanya summary").first.click()
             cek(f"{tag}: FAQ terbuka", page.locator(".daftar-tanya details").first.get_attribute("open") is not None)
+            # Peraga segel 3D: membalik jawaban 2 menandai jawaban sesudahnya tidak cocok.
+            segel = page.locator("#segel")
+            segel.scroll_into_view_if_needed()
+            page.wait_for_timeout(1200)
+            cek(f"{tag}: peraga segel 4 kartu dalam ruang 3D", page.locator(".kartu-segel").count() == 4
+                and page.evaluate("getComputedStyle(document.querySelector('.kartu-segel')).transformStyle") == "preserve-3d"
+                and page.evaluate("getComputedStyle(document.querySelector('.kartu-segel')).opacity") == "1")
+            segel.locator("button").click()
+            page.wait_for_timeout(900)
+            cek(f"{tag}: ubah jawaban 2 membalik kartunya dan memutus 2 kartu sesudahnya",
+                page.locator(".kartu-segel.balik").count() == 1 and page.locator(".slot-segel.putus").count() == 2)
+            if tag == "chromium_desktop":
+                segel.screenshot(path=f"{OUT}/segel_3d_diubah.png")
+            segel.locator("button").click()
+            page.wait_for_timeout(900)
+            cek(f"{tag}: kembalikan jawaban 2 memulihkan semua segel", page.locator(".slot-segel.putus").count() == 0)
+            if tag == "chromium_desktop":
+                segel.screenshot(path=f"{OUT}/segel_3d_utuh.png")
             page.goto(URL, wait_until="networkidle")
             gulir_habis(page)
             try:

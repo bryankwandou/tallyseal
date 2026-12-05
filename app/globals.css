@@ -582,11 +582,11 @@ body { top: 0 !important; }
 
 /* Peraga segel: kartu jawaban berderet dalam ruang 3D */
 .rantai-segel { display: grid; gap: 18px; }
-.deret-segel { list-style: none; margin: 0; padding: 18px 4px 8px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; perspective: 1000px; }
+.deret-segel { list-style: none; margin: 0; padding: 18px 26px 8px 6px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; perspective: 1600px; }
 .slot-segel { position: relative; transform-style: preserve-3d; }
 .slot-segel + .slot-segel::before { content: ""; position: absolute; left: -22px; top: 50%; width: 22px; height: 2px; background: var(--aksen); transition: background-color 0.4s ease; }
 .slot-segel.putus::before { background: repeating-linear-gradient(90deg, var(--merah) 0 4px, transparent 4px 8px); }
-.kartu-segel { position: relative; min-height: 132px; transform-style: preserve-3d; transform: rotateY(-14deg) rotateX(6deg); transition: transform 0.7s cubic-bezier(0.3, 0.9, 0.25, 1); }
+.kartu-segel { position: relative; min-height: 132px; transform-style: preserve-3d; transform: rotateY(-8deg) rotateX(4deg); transition: transform 0.7s cubic-bezier(0.3, 0.9, 0.25, 1); }
 .slot-segel:hover .kartu-segel { transform: rotateY(-4deg) rotateX(2deg) translateZ(18px); }
 .kartu-segel.balik, .slot-segel:hover .kartu-segel.balik { transform: rotateY(180deg) rotateX(4deg); }
 .muka-segel { position: absolute; inset: 0; display: grid; align-content: start; gap: 6px; padding: 16px; border-radius: var(--radius); background: var(--permukaan); border: 1px solid var(--garis); box-shadow: 0 14px 30px rgba(60, 35, 15, 0.12); backface-visibility: hidden; -webkit-backface-visibility: hidden; transition: border-color 0.4s ease, background-color 0.4s ease; }
@@ -598,7 +598,7 @@ body { top: 0 !important; }
 .putus .muka-segel.depan { border-color: var(--merah); }
 .putus .kode-segel { background: var(--merah-lembut); color: var(--merah); }
 .rv-siap .rantai-segel-bungkus[data-rv] .kartu-segel { transform: rotateY(-70deg) rotateX(20deg) translateZ(-60px); opacity: 0; transition: transform 0.9s cubic-bezier(0.3, 0.9, 0.25, 1), opacity 0.6s ease; transition-delay: calc(var(--i) * 110ms); }
-.rv-siap .rantai-segel-bungkus[data-rv].rv-tampil .kartu-segel { transform: rotateY(-14deg) rotateX(6deg); opacity: 1; }
+.rv-siap .rantai-segel-bungkus[data-rv].rv-tampil .kartu-segel { transform: rotateY(-8deg) rotateX(4deg); opacity: 1; }
 .rv-siap .rantai-segel-bungkus[data-rv].rv-tampil .slot-segel:hover .kartu-segel { transform: rotateY(-4deg) rotateX(2deg) translateZ(18px); }
 .rv-siap .rantai-segel-bungkus[data-rv].rv-tampil .kartu-segel.balik { transform: rotateY(180deg) rotateX(4deg); transition-delay: 0s; }
 .rantai-segel .baris-tombol p { margin: 0; flex: 1 1 320px; }
