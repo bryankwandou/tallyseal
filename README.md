@@ -6,11 +6,12 @@ Each response is stored with the server time, the form version it answered and t
 
 ## What it does
 
-- Editor: 13 question types (short answer, paragraph, multiple choice, checkboxes, dropdown, linear scale, star rating, choice grid, checkbox grid, date, time, number, email) plus text blocks, sections, skip logic, "Other", shuffled options, validation rules, required questions.
+- Editor: 16 question types (short answer, paragraph, multiple choice, checkboxes, dropdown, linear scale, star rating, ranking, choice grid, checkbox grid, date, time, number, email, phone, website link) plus text blocks, sections, skip logic, "Other", shuffled options, validation rules, required questions.
 - Templates: blank, System Usability Scale, customer feedback, event registration, course evaluation, expert validation (I-CVI), Likert scale.
 - Scoring from configuration: reverse-scored items, totals, subscales, I-CVI proportions.
 - Sharing: link, QR code (SVG and PNG), embed code, share buttons. Pre-filled links with `?isi.<id>=`.
-- Settings: accepting responses switch, close date, response limit, one response per device.
+- Settings: accepting responses switch, open date, close date, response limit, one response per device, redirect to your own https page after submitting.
+- Summary: Net Promoter Score for any 0 to 10 scale, average rank and first-place count for ranking questions.
 - Responses: summary charts, one-by-one view, table, CSV and JSON export with hashes and a file checksum.
 - Owners can delete a form or their whole account. Sealed responses stay in the evidence log but are detached from the account and no longer shown.
 - English and Indonesian interface, light and dark theme.
