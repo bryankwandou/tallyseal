@@ -5,6 +5,7 @@ import { PilihBahasa, PilihTema } from "@/components/Kendali";
 import Formulir from "@/components/Formulir";
 import { alasanTutup, formBySlug, versiForm } from "@/lib/form";
 import { kamus } from "@/lib/i18n";
+import { SLUG_SUS } from "@/lib/seed";
 import { semuaItem, type Jawaban } from "@/lib/skema";
 
 export const dynamic = "force-dynamic";
@@ -12,7 +13,9 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
   const f = await formBySlug(params.slug).catch(() => null);
   const v = f?.versi_terbit ? await versiForm(f.id, f.versi_terbit).catch(() => null) : null;
-  return { title: v?.skema.judul || "Form", robots: { index: false } };
+  // Pratinjau tautan (WhatsApp dan sejenisnya) memakai deskripsi formulir itu sendiri, bukan deskripsi produk.
+  const ringkas = (v?.skema.deskripsi || "").split("\n").map((s) => s.trim()).find(Boolean) || v?.skema.judul || "Form";
+  return { title: v?.skema.judul || "Form", description: ringkas.slice(0, 200), robots: { index: false } };
 }
 
 export default async function HalamanForm({ params, searchParams }: { params: { slug: string }; searchParams: Record<string, string | undefined> }) {
@@ -57,7 +60,7 @@ export default async function HalamanForm({ params, searchParams }: { params: { 
   return (
     <main lang={bahasa} className="bungkus-form">
       {kendali}
-      <Formulir skema={v.skema} slug={f.slug} bahasa={bahasa} uji={searchParams.uji === "1"} isiAwal={Object.keys(isiAwal).length ? isiAwal : undefined} hashSkema={v.hash_skema} />
+      <Formulir skema={v.skema} slug={f.slug} bahasa={bahasa} uji={searchParams.uji === "1"} isiAwal={Object.keys(isiAwal).length ? isiAwal : undefined} hashSkema={v.hash_skema} tanpaJangkar={f.slug === SLUG_SUS} />
     </main>
   );
 }

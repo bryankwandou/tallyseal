@@ -18,6 +18,8 @@ interface Props {
   pratinjau?: boolean;
   isiAwal?: Jawaban;
   hashSkema?: string;
+  /** Sembunyikan baris jangkar blockchain dari bukti responden (jangkar tetap dicatat dan bisa diperiksa peneliti). */
+  tanpaJangkar?: boolean;
 }
 
 const acakDenganBenih = <T,>(arr: T[], benih: number): T[] => {
@@ -40,7 +42,7 @@ function teksGalat(k: Kamus, g?: Galat): string {
   return typeof f === "function" ? f(g.nilai ?? 0) : f;
 }
 
-export default function Formulir({ skema, slug, bahasa, uji = false, pratinjau = false, isiAwal, hashSkema = "" }: Props) {
+export default function Formulir({ skema, slug, bahasa, uji = false, pratinjau = false, isiAwal, hashSkema = "", tanpaJangkar = false }: Props) {
   const k = kamus(bahasa);
   const kunciDraf = `tallyseal:draf:${slug}:${hashSkema.slice(0, 12)}${uji ? ":uji" : ""}`;
   const [jawaban, setJawaban] = useState<Jawaban>(isiAwal || {});
@@ -198,7 +200,7 @@ export default function Formulir({ skema, slug, bahasa, uji = false, pratinjau =
   if (bukti) {
     const tautanCek = `/v/${encodeURIComponent(slug)}?id=${encodeURIComponent(bukti.id)}&hash=${bukti.hash_isi}`;
     const waktu = new Date(bukti.waktu);
-    const teksBukti = `${skema.judul}\n${k.idTanggapan}: ${bukti.id}\n${k.waktuServer}: ${bukti.waktu}\n${k.sidikJari}: ${bukti.hash_isi}\n${k.hashRantai}: ${bukti.hash_rantai}${bukti.jangkar?.signature ? `\nSolana devnet: ${bukti.jangkar.signature}` : ""}`;
+    const teksBukti = `${skema.judul}\n${k.idTanggapan}: ${bukti.id}\n${k.waktuServer}: ${bukti.waktu}\n${k.sidikJari}: ${bukti.hash_isi}\n${k.hashRantai}: ${bukti.hash_rantai}${!tanpaJangkar && bukti.jangkar?.signature ? `\nSolana devnet:${bukti.jangkar.signature}` : ""}`;
     return (
       <div className="halaman-form" style={gaya} ref={atas}>
         <div className="kolom-form">
@@ -215,7 +217,7 @@ export default function Formulir({ skema, slug, bahasa, uji = false, pratinjau =
               <dt>{k.nomorUrut}</dt><dd className="mono">{bukti.rantai === "uji" ? "uji · " : ""}#{bukti.urut}</dd>
               <dt>{k.sidikJari}</dt><dd className="mono pecah">{bukti.hash_isi}</dd>
               <dt>{k.hashRantai}</dt><dd className="mono pecah">{bukti.hash_rantai}</dd>
-              {bukti.jangkar && bukti.jangkar.status !== "nonaktif" && (
+              {!tanpaJangkar && bukti.jangkar && bukti.jangkar.status !== "nonaktif" && (
                 <>
                   <dt>{k.jangkar}</dt>
                   <dd>{bukti.jangkar.signature
