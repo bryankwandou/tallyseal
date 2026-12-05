@@ -90,6 +90,21 @@
   "info": ""
  },
  {
+  "nama": "chromium_desktop: peraga segel 4 kartu dalam ruang 3D",
+  "lulus": true,
+  "info": ""
+ },
+ {
+  "nama": "chromium_desktop: ubah jawaban 2 membalik kartunya dan memutus 2 kartu sesudahnya",
+  "lulus": true,
+  "info": ""
+ },
+ {
+  "nama": "chromium_desktop: kembalikan jawaban 2 memulihkan semua segel",
+  "lulus": true,
+  "info": ""
+ },
+ {
   "nama": "chromium_desktop: tumpukan 3D miring mengikuti kursor",
   "lulus": true,
   "info": "7.20deg"
@@ -185,362 +200,17 @@
   "info": ""
  },
  {
-  "nama": "firefox_desktop: tanpa galat konsol",
+  "nama": "chromium_hp: peraga segel 4 kartu dalam ruang 3D",
   "lulus": true,
   "info": ""
  },
  {
-  "nama": "firefox_desktop: tidak bisa digulir ke samping",
-  "lulus": true,
-  "info": "[1366, 1366]"
- },
- {
-  "nama": "firefox_desktop: semua bagian tampil setelah digulir",
-  "lulus": true,
-  "info": "0 masih tersembunyi"
- },
- {
-  "nama": "firefox_desktop: ada #produk",
+  "nama": "chromium_hp: ubah jawaban 2 membalik kartunya dan memutus 2 kartu sesudahnya",
   "lulus": true,
   "info": ""
  },
  {
-  "nama": "firefox_desktop: ada #fitur",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "firefox_desktop: ada #cara",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "firefox_desktop: ada #video",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "firefox_desktop: ada #template",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "firefox_desktop: ada #banding",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "firefox_desktop: ada #teruji",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "firefox_desktop: ada #tanya",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "firefox_desktop: ada .pita-fakta",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "firefox_desktop: tanpa formulir demo di halaman depan",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "firefox_desktop: tanpa tautan ke formulir orang lain",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "firefox_desktop: 4 layar produk termuat",
-  "lulus": true,
-  "info": "[]"
- },
- {
-  "nama": "firefox_desktop: tombol utama menuju pendaftaran",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "firefox_desktop: tombol putar memasang video",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "firefox_desktop: FAQ terbuka",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "firefox_hp: tanpa galat konsol",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "firefox_hp: tidak bisa digulir ke samping",
-  "lulus": true,
-  "info": "[390, 390]"
- },
- {
-  "nama": "firefox_hp: semua bagian tampil setelah digulir",
-  "lulus": true,
-  "info": "0 masih tersembunyi"
- },
- {
-  "nama": "firefox_hp: ada #produk",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "firefox_hp: ada #fitur",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "firefox_hp: ada #cara",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "firefox_hp: ada #video",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "firefox_hp: ada #template",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "firefox_hp: ada #banding",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "firefox_hp: ada #teruji",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "firefox_hp: ada #tanya",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "firefox_hp: ada .pita-fakta",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "firefox_hp: tanpa formulir demo di halaman depan",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "firefox_hp: tanpa tautan ke formulir orang lain",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "firefox_hp: 4 layar produk termuat",
-  "lulus": true,
-  "info": "[]"
- },
- {
-  "nama": "firefox_hp: tombol utama menuju pendaftaran",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "firefox_hp: tombol putar memasang video",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "firefox_hp: FAQ terbuka",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "webkit_desktop: tanpa galat konsol",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "webkit_desktop: tidak bisa digulir ke samping",
-  "lulus": true,
-  "info": "[1366, 1366]"
- },
- {
-  "nama": "webkit_desktop: semua bagian tampil setelah digulir",
-  "lulus": true,
-  "info": "0 masih tersembunyi"
- },
- {
-  "nama": "webkit_desktop: ada #produk",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "webkit_desktop: ada #fitur",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "webkit_desktop: ada #cara",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "webkit_desktop: ada #video",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "webkit_desktop: ada #template",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "webkit_desktop: ada #banding",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "webkit_desktop: ada #teruji",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "webkit_desktop: ada #tanya",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "webkit_desktop: ada .pita-fakta",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "webkit_desktop: tanpa formulir demo di halaman depan",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "webkit_desktop: tanpa tautan ke formulir orang lain",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "webkit_desktop: 4 layar produk termuat",
-  "lulus": true,
-  "info": "[]"
- },
- {
-  "nama": "webkit_desktop: tombol utama menuju pendaftaran",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "webkit_desktop: tombol putar memasang video",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "webkit_desktop: FAQ terbuka",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "webkit_hp: tanpa galat konsol",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "webkit_hp: tidak bisa digulir ke samping",
-  "lulus": true,
-  "info": "[390, 390]"
- },
- {
-  "nama": "webkit_hp: semua bagian tampil setelah digulir",
-  "lulus": true,
-  "info": "0 masih tersembunyi"
- },
- {
-  "nama": "webkit_hp: ada #produk",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "webkit_hp: ada #fitur",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "webkit_hp: ada #cara",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "webkit_hp: ada #video",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "webkit_hp: ada #template",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "webkit_hp: ada #banding",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "webkit_hp: ada #teruji",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "webkit_hp: ada #tanya",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "webkit_hp: ada .pita-fakta",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "webkit_hp: tanpa formulir demo di halaman depan",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "webkit_hp: tanpa tautan ke formulir orang lain",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "webkit_hp: 4 layar produk termuat",
-  "lulus": true,
-  "info": "[]"
- },
- {
-  "nama": "webkit_hp: tombol utama menuju pendaftaran",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "webkit_hp: tombol putar memasang video",
-  "lulus": true,
-  "info": ""
- },
- {
-  "nama": "webkit_hp: FAQ terbuka",
+  "nama": "chromium_hp: kembalikan jawaban 2 memulihkan semua segel",
   "lulus": true,
   "info": ""
  }

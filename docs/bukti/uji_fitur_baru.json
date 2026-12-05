@@ -1,0 +1,82 @@
+[
+ {
+  "nama": "Formulir kosong dibuat",
+  "lulus": true,
+  "info": "untitled-form-p73z"
+ },
+ {
+  "nama": "Draf dengan peringkat, telepon, tautan situs, dan skala 0-10 disimpan",
+  "lulus": true,
+  "info": "200"
+ },
+ {
+  "nama": "Formulir diterbitkan",
+  "lulus": true,
+  "info": "200"
+ },
+ {
+  "nama": "Pengalihan ke alamat bukan https ditolak",
+  "lulus": true,
+  "info": "400"
+ },
+ {
+  "nama": "Pengalihan https disimpan",
+  "lulus": true,
+  "info": "200"
+ },
+ {
+  "nama": "Pertanyaan peringkat menampilkan 3 opsi bernomor",
+  "lulus": true,
+  "info": "3"
+ },
+ {
+  "nama": "Tombol panah mengubah urutan",
+  "lulus": true,
+  "info": "Beta, Alpha, Gamma"
+ },
+ {
+  "nama": "Input telepon memakai keyboard telepon",
+  "lulus": true,
+  "info": ""
+ },
+ {
+  "nama": "Nomor telepon tidak sah ditolak dengan pesan jelas",
+  "lulus": true,
+  "info": "Phone number\n*\n\nEnter a phone number, for example +62 812 3456 7890."
+ },
+ {
+  "nama": "Halaman terima kasih memberi tahu pengalihan",
+  "lulus": true,
+  "info": "Uji fitur 5f56m4  Thank you. Your answers have been saved.  Taking you to tallyseal.vercel.app in a few seconds. Go now "
+ },
+ {
+  "nama": "Responden dialihkan ke alamat yang diatur",
+  "lulus": true,
+  "info": "https://tallyseal.vercel.app/?lang=en"
+ },
+ {
+  "nama": "Ringkasan menampilkan NPS",
+  "lulus": true,
+  "info": "NPS +100 Promoters (9–10) 1 · Passives (7–8) 0 · Detractors (0–6) 0"
+ },
+ {
+  "nama": "Ringkasan peringkat: Beta di urutan pertama",
+  "lulus": true,
+  "info": "Beta | 1 | 1"
+ },
+ {
+  "nama": "Tanggapan individual menyimpan telepon dan tautan yang dirapikan",
+  "lulus": true,
+  "info": ""
+ },
+ {
+  "nama": "Formulir dengan jadwal buka di masa depan belum menerima tanggapan",
+  "lulus": true,
+  "info": ""
+ },
+ {
+  "nama": "Akun uji dihapus lewat profil",
+  "lulus": true,
+  "info": "https://tallyseal.vercel.app/masuk"
+ }
+]

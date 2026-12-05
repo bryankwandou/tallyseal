@@ -591,10 +591,10 @@ body { top: 0 !important; }
 .kartu-segel.balik, .slot-segel:hover .kartu-segel.balik { transform: rotateY(180deg) rotateX(4deg); }
 .muka-segel { position: absolute; inset: 0; display: grid; align-content: start; gap: 6px; padding: 16px; border-radius: var(--radius); background: var(--permukaan); border: 1px solid var(--garis); box-shadow: 0 14px 30px rgba(60, 35, 15, 0.12); backface-visibility: hidden; -webkit-backface-visibility: hidden; transition: border-color 0.4s ease, background-color 0.4s ease; }
 .muka-segel b { font-size: 1.05rem; }
-.muka-segel.belakang { transform: rotateY(180deg); border-color: var(--merah); background: var(--merah-lembut); color: #3a1410; }
-.muka-segel.belakang .redup { color: #6b2a22; }
+.muka-segel.belakang { transform: rotateY(180deg); border-color: var(--merah); background: var(--merah-lembut); color: var(--teks); }
+.muka-segel.belakang .redup { color: var(--merah); }
 .kode-segel { margin-top: auto; justify-self: start; font-family: var(--mono); font-size: 0.8rem; padding: 3px 8px; border-radius: 6px; background: var(--aksen-lembut); color: var(--teks); transition: background-color 0.4s ease; }
-.muka-segel.belakang .kode-segel { background: #f6d3cc; color: #3a1410; }
+.muka-segel.belakang .kode-segel { background: color-mix(in srgb, var(--merah) 18%, var(--permukaan)); color: var(--teks); }
 .putus .muka-segel.depan { border-color: var(--merah); }
 .putus .kode-segel { background: var(--merah-lembut); color: var(--merah); }
 .rv-siap .rantai-segel-bungkus[data-rv] .kartu-segel { transform: rotateY(-70deg) rotateX(20deg) translateZ(-60px); opacity: 0; transition: transform 0.9s cubic-bezier(0.3, 0.9, 0.25, 1), opacity 0.6s ease; transition-delay: calc(var(--i) * 110ms); }
