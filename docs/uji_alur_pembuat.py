@@ -50,6 +50,17 @@ with sync_playwright() as p:
 
     pg.goto(U + "/dasbor", wait_until="networkidle")
     cek("Formulir baru muncul di daftar dasbor", pg.locator("table.tabel-data", has_text=judul2).count() == 1)
+
+    # Bersihkan lewat fitur "Hapus akun": akun, sesi, dan formulirnya hilang dari produksi.
+    pg.on("dialog", lambda d: d.accept())
+    pg.goto(U + "/dasbor/profil", wait_until="networkidle")
+    pg.fill('.zona-bahaya input[name="sandi"]', f"sandi-uji-{acak}-panjang")
+    pg.click(".zona-bahaya .tombol-bahaya")
+    pg.wait_for_url(U + "/", timeout=20000)
+    pg.goto(U + "/dasbor", wait_until="networkidle")
+    cek("Hapus akun lewat profil mengakhiri sesi", "/masuk" in pg.url, pg.url)
+    pub.goto(U + tautan, wait_until="networkidle")
+    cek("Tautan publik formulir ikut tidak tersedia", judul2 not in pub.content())
     b.close()
 
 lulus = sum(h["lulus"] for h in hasil)

@@ -21,7 +21,10 @@ with sync_playwright() as p:
     for nama_b, jenis in [("chromium", p.chromium), ("firefox", p.firefox), ("webkit", p.webkit)]:
         if nama_b not in pilih:
             continue
-        b =jenis.launch(executable_path=os.path.join(os.environ["LOCALAPPDATA"], "ms-playwright", "chromium_headless_shell-1228", "chrome-headless-shell-win64", "chrome-headless-shell.exe")) if nama_b == "chromium" else jenis.launch()
+        b =jenis.launch(executable_path=os.path.join(os.environ["LOCALAPPDATA"], "ms-playwright", "chromium_headless_shell-1228", "chrome-headless-shell-win64", "chrome-headless-shell.exe")) if nama_b == "chromium" else (
+            # Firefox 157 di Windows ini crash di proses konten bersandbox; satu proses tanpa sandbox tetap mesin Gecko yang sama.
+            jenis.launch(env={**os.environ, "MOZ_DISABLE_CONTENT_SANDBOX": "1", "MOZ_DISABLE_GPU_SANDBOX": "1"}, firefox_user_prefs={"fission.autostart": False, "dom.ipc.processCount": 1})
+            if nama_b == "firefox" else jenis.launch())
         for ukuran, vp in [("desktop", {"width": 1366, "height": 860}), ("hp", {"width": 390, "height": 844})]:
             ctx = b.new_context(viewport=vp)
             page = ctx.new_page()

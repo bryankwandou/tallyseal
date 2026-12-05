@@ -8,7 +8,8 @@ def cek(br, nama, ok, info=""):
     hasil.append({"browser": br, "uji": nama, "lulus": bool(ok), "info": info}); print(("LULUS" if ok else "GAGAL"), br, "|", nama, "|", info)
 with sync_playwright() as p:
     for br in ["firefox", "webkit"]:
-        b = getattr(p, br).launch()
+        # Firefox 157 di Windows ini crash di proses konten bersandbox; satu proses tanpa sandbox tetap mesin Gecko yang sama.
+        b = p.firefox.launch(env={**os.environ, "MOZ_DISABLE_CONTENT_SANDBOX": "1", "MOZ_DISABLE_GPU_SANDBOX": "1"}, firefox_user_prefs={"fission.autostart": False, "dom.ipc.processCount": 1}) if br == "firefox" else getattr(p, br).launch()
         for vp, label in [({"width": 1280, "height": 800}, "desktop"), ({"width": 390, "height": 844}, "hp")]:
             c = b.new_context(viewport=vp); pg = c.new_page(); galat = []
             pg.on("pageerror", lambda e: galat.append(str(e)[:150]))

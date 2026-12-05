@@ -12,12 +12,12 @@
  {
   "nama": "Template membuka editor formulir milik sendiri",
   "lulus": true,
-  "info": "https://tallyseal.vercel.app/dasbor/f/frm_mx7ph1lv21abc8f57985/edit"
+  "info": "https://tallyseal.vercel.app/dasbor/f/frm_mxaf009s5f8b01db9a28/edit"
  },
  {
   "nama": "Terbitkan menghasilkan tautan publik sendiri",
   "lulus": true,
-  "info": "/f/kuesioner-system-usability-scale-sus-kd9y"
+  "info": "/f/system-usability-scale"
  },
  {
   "nama": "Tautan publik menampilkan judul baru",
@@ -31,6 +31,16 @@
  },
  {
   "nama": "Formulir baru muncul di daftar dasbor",
+  "lulus": true,
+  "info": ""
+ },
+ {
+  "nama": "Hapus akun lewat profil mengakhiri sesi",
+  "lulus": true,
+  "info": "https://tallyseal.vercel.app/masuk"
+ },
+ {
+  "nama": "Tautan publik formulir ikut tidak tersedia",
   "lulus": true,
   "info": ""
  }
