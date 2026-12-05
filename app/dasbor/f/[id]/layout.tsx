@@ -13,6 +13,7 @@ export default async function TataForm({ children, params }: { children: React.R
   const tab = [
     { href: `/dasbor/f/${m.f.id}/edit`, label: t("Questions", "Pertanyaan") },
     { href: `/dasbor/f/${m.f.id}/tanggapan`, label: t("Responses", "Tanggapan") },
+    { href: `/dasbor/f/${m.f.id}/bagikan`, label: t("Share", "Bagikan") },
     { href: `/dasbor/f/${m.f.id}/pengaturan`, label: t("Settings", "Pengaturan") },
     { href: `/dasbor/f/${m.f.id}/verifikasi`, label: t("Verification", "Verifikasi") },
   ];

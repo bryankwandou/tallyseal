@@ -1,6 +1,6 @@
 // Formulir, versi skema, tanggapan berantai hash, dan verifikasi. Hanya dipakai di server.
 import "server-only";
-import { idBaru, siapkan, sql } from "./db";
+import { bersihkanSisaUji, idBaru, siapkan as siapkanSkema, sql } from "./db";
 import { HASH_AWAL, hashRantai, sha256 } from "./hash";
 import { kanonik } from "./kanonik";
 import { hitungSkor, periksaSemua, type Galat, type HasilSkor } from "./mesin";
@@ -29,6 +29,13 @@ export interface Tanggapan {
 }
 
 
+let bersih: Promise<void> | null = null;
+/** Skema siap, lalu sisa akun uji lama dibersihkan sekali (dicatat di ts_meta). */
+function siapkan(): Promise<void> {
+  if (!bersih) bersih = siapkanSkema().then(() => bersihkanSisaUji(hapusAkun)).catch((e) => { bersih = null; throw e; });
+  return bersih;
+}
+
 const slugBersih = (s: string) => s.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60);
 
 export async function buatForm(pemilik: string, skema: Skema, slug?: string): Promise<BarisForm> {
@@ -52,7 +59,7 @@ export async function formById(id: string): Promise<BarisForm | null> {
 
 export async function formBySlug(slug: string): Promise<BarisForm | null> {
   await siapkan();
-  const r = await sql()`SELECT * FROM ts_form WHERE slug = ${slug}`;
+  const r = await sql()`SELECT * FROM ts_form WHERE slug = ${slug} AND status <> 'dihapus'`;
   return (r[0] as BarisForm) || null;
 }
 
@@ -60,7 +67,7 @@ export async function daftarForm(pemilik: string) {
   await siapkan();
   return (await sql()`SELECT f.id, f.slug, f.status, f.versi_terbit, f.diubah, f.dibuat, f.pengaturan, f.draf->>'judul' AS judul,
       (SELECT count(*)::int FROM ts_tanggapan t WHERE t.form_id = f.id AND NOT t.uji) AS jumlah
-    FROM ts_form f WHERE f.pemilik = ${pemilik} ORDER BY f.diubah DESC`) as {
+    FROM ts_form f WHERE f.pemilik = ${pemilik} AND f.status <> 'dihapus' ORDER BY f.diubah DESC`) as {
     id: string; slug: string; status: string; versi_terbit: number | null; diubah: string; dibuat: string; pengaturan: Pengaturan; judul: string; jumlah: number;
   }[];
 }
@@ -83,6 +90,29 @@ export async function simpanPengaturan(id: string, p: Pengaturan, slug?: string)
 
 export async function aturStatus(id: string, status: "aktif" | "arsip") {
   await sql()`UPDATE ts_form SET status = ${status}, diubah = now() WHERE id = ${id}`;
+}
+
+/** Menghapus formulir. Formulir yang belum pernah diterbitkan dan belum punya tanggapan dihapus total.
+ *  Formulir yang sudah punya versi atau tanggapan tidak bisa dihapus dari tabel bukti (append-only), jadi
+ *  ditandai 'dihapus': tidak tampil di dasbor, tautan publiknya 404, dan alamatnya bebas dipakai lagi. */
+export async function hapusForm(id: string): Promise<"total" | "disembunyikan"> {
+  const ada = await sql()`SELECT (SELECT count(*)::int FROM ts_form_versi WHERE form_id = ${id}) v, (SELECT count(*)::int FROM ts_tanggapan WHERE form_id = ${id}) t`;
+  if (!ada[0].v && !ada[0].t) {
+    await sql()`DELETE FROM ts_form WHERE id = ${id}`;
+    return "total";
+  }
+  await sql()`UPDATE ts_form SET status = 'dihapus', slug = ${"hapus-" + id}, diubah = now() WHERE id = ${id}`;
+  return "disembunyikan";
+}
+
+/** Menghapus akun: semua formulirnya dihapus, sesi diakhiri, dan data pribadi akun dikosongkan. */
+export async function hapusAkun(pengguna: string) {
+  const f = await sql()`SELECT id FROM ts_form WHERE pemilik = ${pengguna} AND status <> 'dihapus'`;
+  for (const x of f) await hapusForm(x.id as string);
+  await sql()`DELETE FROM ts_sesi WHERE pengguna = ${pengguna}`;
+  const sisa = await sql()`SELECT count(*)::int n FROM ts_form WHERE pemilik = ${pengguna}`;
+  if (!sisa[0].n) await sql()`DELETE FROM ts_pengguna WHERE id = ${pengguna}`;
+  else await sql()`UPDATE ts_pengguna SET email = ${"dihapus-" + pengguna + "@invalid"}, nama = '', sandi = '!', peran = 'dihapus' WHERE id = ${pengguna}`;
 }
 
 /** Menerbitkan draf. Versi baru dibuat hanya bila skema berubah, sehingga tanggapan lama tetap terikat ke versi aslinya. */

@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { asalSah } from "@/lib/auth";
 import { catatCrash } from "@/lib/crash";
-import { aturStatus, buatForm, PENGATURAN_AWAL, simpanDraf, simpanPengaturan, terbitkan, type Pengaturan } from "@/lib/form";
+import { aturStatus, buatForm, hapusForm, PENGATURAN_AWAL, simpanDraf, simpanPengaturan, terbitkan, type Pengaturan } from "@/lib/form";
 import { formMilik } from "@/lib/milik";
 import { normalisasiSkema } from "@/lib/normalisasi";
 
@@ -55,6 +55,7 @@ export async function POST(request: Request, { params }: { params: { id: string 
       }
       case "arsip": await aturStatus(m.f.id, "arsip"); return NextResponse.json({ ok: true });
       case "pulihkan": await aturStatus(m.f.id, "aktif"); return NextResponse.json({ ok: true });
+      case "hapus": return NextResponse.json({ ok: true, cara: await hapusForm(m.f.id) });
       case "duplikat": {
         const salin = { ...m.f.draf, judul: `${m.f.draf.judul} (copy)` };
         const f = await buatForm(m.u.id, salin);

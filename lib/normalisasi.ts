@@ -49,6 +49,7 @@ export function normalisasiSkema(masuk: unknown): { ok: true; skema: Skema } | {
         const min = num(sk.min) === 0 ? 0 : 1;
         const maks = Math.min(10, Math.max(2, Math.floor(num(sk.maks) ?? 5)));
         it.skala = { min, maks, labelMin: str(sk.labelMin, 100), labelMaks: str(sk.labelMaks, 100) };
+        if (sk.bintang === true && min === 1) it.skala.bintang = true;
       }
       if (jenis === "petak_pilihan" || jenis === "petak_centang") {
         it.baris = (Array.isArray(x?.baris) ? x.baris.slice(0, 50) : []).map((r: Record<string, unknown>, i: number) => ({ id: id(r?.id) || `r${i + 1}`, label: str(r?.label, 500) }));

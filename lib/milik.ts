@@ -7,6 +7,6 @@ export async function formMilik(id: string): Promise<{ u: Pengguna; f: BarisForm
   const u = await penggunaSaatIni();
   if (!u) return null;
   const f = await formById(id);
-  if (!f || f.pemilik !== u.id) return null;
+  if (!f || f.pemilik !== u.id || f.status === "dihapus") return null;
   return { u, f };
 }

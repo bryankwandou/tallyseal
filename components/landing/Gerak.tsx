@@ -1,7 +1,7 @@
 "use client";
 import { useEffect } from "react";
 
-/** Animasi halaman depan: bagian muncul saat digulir dan tumpukan 3D miring mengikuti kursor.
+/** Animasi halaman depan: bagian muncul saat digulir, tumpukan 3D dan layar produk miring mengikuti kursor.
  *  Tanpa JavaScript atau dengan prefers-reduced-motion, semua isi tetap tampil diam. */
 export default function Gerak() {
   useEffect(() => {
@@ -36,6 +36,15 @@ export default function Gerak() {
     };
     const lepas = () => { p?.style.setProperty("--mx", "0deg"); p?.style.setProperty("--my", "0deg"); };
     if (p && halus) { p.addEventListener("pointermove", gerak); p.addEventListener("pointerleave", lepas); }
+    const bingkai = halus ? Array.from(document.querySelectorAll<HTMLElement>(".bingkai-layar")) : [];
+    const miring = (ev: PointerEvent) => {
+      const el = ev.currentTarget as HTMLElement;
+      const r = el.getBoundingClientRect();
+      el.style.setProperty("--ly", `${(((ev.clientX - r.left) / r.width - 0.5) * 8).toFixed(2)}deg`);
+      el.style.setProperty("--lx", `${(-((ev.clientY - r.top) / r.height - 0.5) * 6).toFixed(2)}deg`);
+    };
+    const datar = (ev: PointerEvent) => { const el = ev.currentTarget as HTMLElement; el.style.setProperty("--lx", "0deg"); el.style.setProperty("--ly", "0deg"); };
+    bingkai.forEach((el) => { el.addEventListener("pointermove", miring); el.addEventListener("pointerleave", datar); });
     return () => {
       io.disconnect();
       removeEventListener("scroll", gulir);
@@ -43,6 +52,7 @@ export default function Gerak() {
       akar.classList.remove("rv-siap");
       p?.removeEventListener("pointermove", gerak);
       p?.removeEventListener("pointerleave", lepas);
+      bingkai.forEach((el) => { el.removeEventListener("pointermove", miring); el.removeEventListener("pointerleave", datar); });
     };
   }, []);
   return null;

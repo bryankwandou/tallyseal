@@ -44,6 +44,17 @@ r = await panggil(B, `/dasbor/f/${id}`);
 cek("B tidak dapat membuka dasbor formulir A", r.status === 404 || (r.status >= 300 && r.status < 400), `status ${r.status}`);
 r = await panggil("", `/api/form/${id}`);
 cek("Tanpa login tidak dapat membaca formulir A", r.status === 404 || r.status === 401, `status ${r.status}`);
+r = await panggil(B, `/api/form/${id}`, { method: "POST", headers: { "x-csrf": csrfB }, body: JSON.stringify({ aksi: "hapus" }) });
+cek("B tidak dapat menghapus formulir A", r.status === 404, `status ${r.status}`);
+
+// Bersihkan: kedua akun uji menghapus dirinya sendiri lewat fitur "Hapus akun".
+for (const [kuki, csrf, label] of [[A, csrfA, "A"], [B, csrfB, "B"]]) {
+  r = await panggil(kuki, "/api/auth/profil", { method: "DELETE", headers: { "x-csrf": csrf }, body: JSON.stringify({ sandi: `sandi-uji-${acak}-panjang` }) });
+  const sesudah = await panggil(kuki, "/dasbor");
+  cek(`Akun uji ${label} terhapus dan sesinya mati`, r.ok && sesudah.status >= 300 && sesudah.status < 400, `hapus ${r.status}, dasbor ${sesudah.status}`);
+}
+r = await panggil("", `/api/form/${id}`);
+cek("Formulir A ikut hilang setelah akunnya dihapus", r.status === 404 || r.status === 401, `status ${r.status}`);
 
 const gagal = hasil.filter((x) => !x.lulus).length;
 console.log(`\n${hasil.length - gagal}/${hasil.length} lulus`);

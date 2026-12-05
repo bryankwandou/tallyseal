@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { asalSah, cocokSandi, hashSandi, penggunaSaatIni } from "@/lib/auth";
 import { sql } from "@/lib/db";
+import { hapusAkun } from "@/lib/form";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -20,4 +21,19 @@ export async function POST(request: Request) {
     await sql()`DELETE FROM ts_sesi WHERE pengguna = ${u.id} AND hash <> ''`;
   }
   return NextResponse.json({ ok: true });
+}
+
+/** Hapus akun sendiri. Badan: { sandi }. Akun super-admin tidak bisa dihapus dari sini. */
+export async function DELETE(request: Request) {
+  const u = await penggunaSaatIni();
+  if (!u) return NextResponse.json({ kode: "masuk" }, { status: 401 });
+  if (!asalSah(true)) return NextResponse.json({ kode: "csrf" }, { status: 403 });
+  if (u.peran === "super") return NextResponse.json({ kode: "super" }, { status: 400 });
+  const b = await request.json().catch(() => ({}));
+  const r = await sql()`SELECT sandi FROM ts_pengguna WHERE id = ${u.id}`;
+  if (!r.length || !cocokSandi(String(b.sandi || ""), r[0].sandi as string)) return NextResponse.json({ kode: "sandi_lama" }, { status: 400 });
+  await hapusAkun(u.id);
+  const res = NextResponse.json({ ok: true });
+  res.cookies.set("ts_sesi", "", { path: "/", maxAge: 0 });
+  return res;
 }

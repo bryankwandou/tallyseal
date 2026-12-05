@@ -1,48 +1,75 @@
 import { bahasaUi } from "@/lib/bahasa-ui";
 import { PilihBahasa, PilihTema } from "@/components/Kendali";
-import DemoRantai from "@/components/DemoRantai";
 import Gerak from "@/components/landing/Gerak";
-import GaleriPertanyaan from "@/components/landing/GaleriPertanyaan";
 import VideoPanduan from "@/components/landing/VideoPanduan";
-import { SLUG_SUS } from "@/lib/seed";
-import { statistikForm } from "@/lib/statistik";
-
-export const dynamic = "force-dynamic";
 
 const REPO = "https://github.com/bryankwandou/tallyseal";
 
-export default async function Beranda({ searchParams }: { searchParams: { lang?: string } }) {
+export default function Beranda({ searchParams }: { searchParams: { lang?: string } }) {
   const b = bahasaUi(searchParams.lang);
   const t = (en: string, id: string) => (b === "id" ? id : en);
-  const st = await statistikForm(SLUG_SUS);
-  const tgl = (s: string) => new Date(s).toLocaleString(b === "id" ? "id-ID" : "en-GB", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Makassar" });
 
   const langkah = [
-    { j: t("Write your questions", "Tulis pertanyaan"), d: t("Short answers, multiple choice, rating scales, grids and sections. Or start from a ready SUS, I-CVI or Likert template.", "Isian singkat, pilihan ganda, skala, petak, dan bagian. Bisa juga mulai dari template SUS, I-CVI, atau Likert yang sudah jadi.") },
-    { j: t("Share one link", "Bagikan satu tautan"), d: t("Respondents open it on their phone, answer, and press Submit. No account, no app to install.", "Responden membukanya di HP, menjawab, lalu menekan Kirim. Tanpa akun dan tanpa memasang aplikasi.") },
-    { j: t("Answers are locked", "Jawaban terkunci"), d: t("Each answer gets a digital fingerprint and is linked to the one before it, so a quiet edit later would show up.", "Setiap jawaban diberi sidik jari digital dan dirangkai dengan jawaban sebelumnya, sehingga perubahan diam-diam akan ketahuan.") },
-    { j: t("Show your examiner", "Tunjukkan ke penguji"), d: t("Send the check page. It recalculates everything in the open and says INTACT or BROKEN.", "Kirim halaman pemeriksaan. Halaman itu menghitung ulang semuanya secara terbuka dan menyatakan UTUH atau RUSAK.") },
+    { j: t("Write your questions", "Tulis pertanyaan"), d: t("Pick a template or start blank. Thirteen question types, sections, skip logic and scoring are all in one editor that saves as you type.", "Pilih template atau mulai dari kosong. Tiga belas jenis pertanyaan, bagian, logika lompat, dan skor ada dalam satu editor yang menyimpan otomatis.") },
+    { j: t("Share one link", "Bagikan satu tautan"), d: t("Send it on WhatsApp, print the QR code, or embed the form on your site. Respondents need no account and no app.", "Kirim lewat WhatsApp, cetak kode QR, atau sematkan formulir di situs Anda. Responden tidak perlu akun maupun aplikasi.") },
+    { j: t("Collect clean answers", "Kumpulkan jawaban rapi"), d: t("Every answer is locked the moment it arrives. Summaries, charts and scores update on their own.", "Setiap jawaban dikunci saat masuk. Ringkasan, grafik, dan skor diperbarui sendiri.") },
+    { j: t("Hand over the data", "Serahkan datanya"), d: t("Download CSV or JSON for your report, and send the public check page to anyone who needs to trust the numbers.", "Unduh CSV atau JSON untuk laporan, lalu kirim halaman pemeriksaan publik kepada siapa pun yang perlu memercayai angkanya.") },
   ];
+
+  const layar = [
+    { src: "/layar/editor.png", j: t("Editor", "Editor"), d: t("Questions, sections and skip logic on one page. Changes save as you type.", "Pertanyaan, bagian, dan logika lompat dalam satu halaman. Perubahan tersimpan saat mengetik.") },
+    { src: "/layar/formulir.png", j: t("What respondents see", "Yang dilihat responden"), d: t("A calm, readable form that works on any phone, in light or dark mode.", "Formulir tenang dan mudah dibaca di HP mana pun, mode terang atau gelap.") },
+    { src: "/layar/ringkasan.png", j: t("Responses", "Tanggapan"), d: t("Summary charts, one-by-one view and a full table, with scores calculated for you.", "Grafik ringkasan, tampilan satu per satu, dan tabel lengkap, dengan skor yang dihitung otomatis.") },
+    { src: "/layar/bagikan.png", j: t("Share", "Bagikan"), d: t("Copy the link, download a QR code, or paste the embed code.", "Salin tautan, unduh kode QR, atau tempel kode sematan.") },
+  ];
+
+  const fitur = [
+    { j: t("13 question types", "13 jenis pertanyaan"), d: t("Short answer, paragraph, multiple choice, checkboxes, dropdown, linear scale, star rating, two kinds of grid, date, time, number and email.", "Jawaban singkat, paragraf, pilihan ganda, kotak centang, dropdown, skala linear, rating bintang, dua jenis petak, tanggal, waktu, angka, dan email.") },
+    { j: t("Sections and skip logic", "Bagian dan logika lompat"), d: t("Send people to a different section based on an answer, or end the form early.", "Arahkan responden ke bagian lain berdasarkan jawabannya, atau akhiri formulir lebih awal.") },
+    { j: t("Validation", "Validasi"), d: t("Required fields, length limits, number ranges, patterns, and a minimum or maximum number of ticks.", "Isian wajib, batas panjang, rentang angka, pola, serta jumlah centang minimal atau maksimal.") },
+    { j: t("Scoring built in", "Skor bawaan"), d: t("Reverse-scored items, totals, subscales and agreement shares. SUS and I-CVI work out of the box.", "Butir terbalik, total, subskala, dan proporsi persetujuan. SUS dan I-CVI langsung jalan.") },
+    { j: t("Schedules and limits", "Jadwal dan batas"), d: t("Close on a date, stop after a number of responses, or allow one response per device.", "Tutup pada tanggal tertentu, berhenti setelah sejumlah tanggapan, atau satu tanggapan per perangkat.") },
+    { j: t("Pre-filled links", "Tautan isian otomatis"), d: t("Build a link that opens the form with some answers already entered.", "Buat tautan yang membuka formulir dengan sebagian jawaban sudah terisi.") },
+    { j: t("Share anywhere", "Bagikan ke mana saja"), d: t("Link, QR code, embed code, and one-tap sharing to WhatsApp, Telegram, email and X.", "Tautan, kode QR, kode sematan, dan bagikan sekali ketuk ke WhatsApp, Telegram, email, dan X.") },
+    { j: t("Versions you can trust", "Versi yang bisa dipercaya"), d: t("Fixing a typo publishes a new version. Each answer remembers which version it was given against.", "Membetulkan salah ketik menerbitkan versi baru. Setiap jawaban mengingat versi yang dijawabnya.") },
+    { j: t("Export", "Ekspor"), d: t("CSV that opens in Excel or SPSS, and JSON for scripts. Both carry a checksum.", "CSV yang terbuka di Excel atau SPSS, dan JSON untuk skrip. Keduanya disertai checksum.") },
+    { j: t("Any language, any theme", "Bahasa dan tema apa pun"), d: t("English and Indonesian built in, 200+ more through translation, plus light and dark mode for you and your respondents.", "Bahasa Inggris dan Indonesia bawaan, 200+ lainnya lewat terjemahan, serta mode terang dan gelap untuk Anda dan responden.") },
+    { j: t("Consent screen", "Layar persetujuan"), d: t("Ask for informed consent before the first question, as most ethics boards require.", "Minta persetujuan sebelum pertanyaan pertama, seperti yang diminta sebagian besar komisi etik.") },
+    { j: t("No ads, no tracking", "Tanpa iklan, tanpa pelacakan"), d: t("Nothing is shown to your respondents except your questions. No ad scripts, no upsell banners.", "Responden hanya melihat pertanyaan Anda. Tanpa skrip iklan, tanpa spanduk penawaran.") },
+  ];
+
+  const template = [
+    ["System Usability Scale", t("The standard 10 items, scored 0 to 100.", "10 butir standar, skor 0 sampai 100.")],
+    [t("Customer feedback", "Umpan balik pelanggan"), t("Recommendation score, satisfaction, open comments.", "Skor rekomendasi, kepuasan, komentar terbuka.")],
+    [t("Event registration", "Pendaftaran acara"), t("Name, email, session choice, dietary needs.", "Nama, email, pilihan sesi, kebutuhan makanan.")],
+    [t("Course evaluation", "Evaluasi perkuliahan"), t("Agreement grid plus an overall rating.", "Petak persetujuan dan penilaian keseluruhan.")],
+    [t("Expert validation (I-CVI)", "Validasi pakar (I-CVI)"), t("Items rated 1 to 4, I-CVI per item.", "Butir dinilai 1 sampai 4, I-CVI per butir.")],
+    [t("Likert grid", "Petak Likert"), t("Agreement statements in one grid, with averages.", "Pernyataan setuju dalam satu petak, dengan rerata.")],
+  ];
+
   const banding: [string, string, string][] = [
-    [t("Respondents need an account", "Responden perlu akun"), t("Often not", "Biasanya tidak"), t("No", "Tidak")],
-    [t("The owner can edit answers later without a trace", "Pemilik bisa mengubah jawaban tanpa jejak"), t("Yes, in the spreadsheet", "Bisa, lewat spreadsheet"), t("No. Any edit breaks the seal", "Tidak. Setiap ubahan memutus segel")],
-    [t("An examiner can check the data alone", "Penguji bisa memeriksa data sendiri"), t("No", "Tidak"), t("Yes, on a public check page", "Bisa, lewat halaman pemeriksaan publik")],
-    [t("Respondent gets a receipt", "Responden mendapat bukti"), t("Sometimes an email copy", "Kadang salinan email"), t("Yes, with the answer's fingerprint", "Ya, berisi sidik jari jawaban")],
-    [t("SUS score", "Skor SUS"), t("Calculate it yourself", "Dihitung sendiri"), t("Calculated for you", "Dihitung otomatis")],
-    [t("Export for the appendix", "Ekspor untuk lampiran"), "CSV", t("CSV and JSON, with every seal", "CSV dan JSON, lengkap dengan segel")],
+    [t("Respondents need an account", "Responden perlu akun"), t("Sometimes", "Kadang"), t("Never", "Tidak pernah")],
+    [t("Ads or upgrade banners shown to respondents", "Iklan atau spanduk upgrade tampil ke responden"), t("On some free plans", "Di sebagian paket gratis"), t("None", "Tidak ada")],
+    [t("Owner can change an answer later without a trace", "Pemilik bisa mengubah jawaban tanpa jejak"), t("Yes, in the spreadsheet", "Bisa, lewat spreadsheet"), t("No. Any change shows up", "Tidak. Setiap ubahan ketahuan")],
+    [t("Someone else can check the data on their own", "Orang lain bisa memeriksa data sendiri"), t("No", "Tidak"), t("Yes, on a public check page", "Bisa, lewat halaman pemeriksaan publik")],
+    [t("Respondent gets a receipt", "Responden mendapat bukti"), t("Sometimes an email copy", "Kadang salinan email"), t("Yes, a code they can look up", "Ya, kode yang bisa dicek")],
+    [t("SUS and I-CVI scores", "Skor SUS dan I-CVI"), t("Calculate them yourself", "Dihitung sendiri"), t("Calculated for you", "Dihitung otomatis")],
   ];
+
   const bukti = [
-    { n: "100", j: t("Lighthouse accessibility score", "Skor aksesibilitas Lighthouse"), d: t("Landing page and questionnaire, light and dark theme.", "Halaman depan dan kuesioner, tema terang dan gelap."), href: `${REPO}/tree/main/docs/bukti` },
-    { n: "40/40", j: t("Cross-browser checks passed", "Uji lintas browser lulus"), d: t("Firefox and WebKit, desktop and phone sizes, run automatically.", "Firefox dan WebKit, ukuran desktop dan HP, dijalankan otomatis."), href: `${REPO}/blob/main/docs/uji_lintas_browser.py` },
-    { n: "7/7", j: t("Access checks passed", "Uji hak akses lulus"), d: t("A second account cannot read, edit or export someone else's form.", "Akun kedua tidak bisa membaca, mengubah, atau mengekspor formulir orang lain."), href: `${REPO}/blob/main/scripts/uji-akses-lintas-akun.mjs` },
-    { n: "0", j: t("Ways to edit a stored answer", "Cara mengubah jawaban tersimpan"), d: t("The database itself refuses UPDATE, DELETE and TRUNCATE on the answer table.", "Basis data sendiri menolak UPDATE, DELETE, dan TRUNCATE pada tabel jawaban."), href: `${REPO}/blob/main/lib/db.ts` },
+    { n: "100", j: t("Lighthouse accessibility", "Aksesibilitas Lighthouse"), d: t("Landing page and form, light and dark.", "Halaman depan dan formulir, terang dan gelap."), href: `${REPO}/tree/main/docs/bukti` },
+    { n: "3", j: t("Browser engines tested", "Mesin browser diuji"), d: t("Chromium, Firefox and WebKit, desktop and phone sizes.", "Chromium, Firefox, dan WebKit, ukuran desktop dan HP."), href: `${REPO}/blob/main/docs/uji_landing.py` },
+    { n: "7/7", j: t("Access checks passed", "Uji hak akses lulus"), d: t("A second account cannot read, edit or export your form.", "Akun lain tidak bisa membaca, mengubah, atau mengekspor formulir Anda."), href: `${REPO}/blob/main/scripts/uji-akses-lintas-akun.mjs` },
+    { n: "0", j: t("Ways to edit a stored answer", "Cara mengubah jawaban tersimpan"), d: t("The database refuses UPDATE, DELETE and TRUNCATE on answers.", "Basis data menolak UPDATE, DELETE, dan TRUNCATE pada jawaban."), href: `${REPO}/blob/main/lib/db.ts` },
   ];
+
   const tanya = [
-    { q: t("Do I or my respondents need a crypto wallet?", "Apakah saya atau responden perlu dompet kripto?"), a: t("No. Respondents only see a normal form. The fingerprints are copied to Solana devnet, a public test network, by the server. No real money is involved and nobody signs anything.", "Tidak. Responden hanya melihat formulir biasa. Sidik jari disalin ke Solana devnet, jaringan uji publik, oleh server. Tidak ada uang sungguhan dan tidak ada yang perlu menandatangani apa pun.") },
-    { q: t("Can I delete a wrong or test response?", "Bisakah saya menghapus tanggapan yang salah atau uji coba?"), a: t("Not a real one: the database refuses edits and deletions. Submissions made through the test link go to a separate test chain, so they never mix with real data and are left out of the counts.", "Tanggapan asli tidak bisa: basis data menolak ubahan dan penghapusan. Kiriman lewat tautan uji masuk ke rantai uji yang terpisah, jadi tidak tercampur dengan data asli dan tidak ikut dihitung.") },
-    { q: t("What if I fix a question after answers arrive?", "Bagaimana jika saya membetulkan pertanyaan setelah jawaban masuk?"), a: t("Publish a new version. Every answer records which version of the form it was given against, together with that version's fingerprint.", "Terbitkan versi baru. Setiap jawaban mencatat versi formulir yang dijawabnya, beserta sidik jari versi itu.") },
-    { q: t("What do you store about respondents?", "Apa yang disimpan tentang responden?"), a: t("Their answers, the time, a hashed network address and device marker used only to limit repeat submissions, and the browser name. No name or email unless your form asks for it.", "Jawaban, waktu, alamat jaringan dan penanda perangkat yang sudah di-hash untuk membatasi kiriman berulang, serta nama browser. Tidak ada nama atau email kecuali formulir Anda menanyakannya.") },
-    { q: t("Is it free?", "Apakah gratis?"), a: t("Yes. Tallyseal is a student research project with no paid plan. The code is public on GitHub.", "Ya. Tallyseal adalah proyek penelitian mahasiswa tanpa paket berbayar. Kodenya terbuka di GitHub.") },
+    { q: t("Is it really free?", "Benarkah gratis?"), a: t("Yes. There is no paid plan, no response cap beyond the limits you set yourself, and no ads. The code is public on GitHub.", "Ya. Tidak ada paket berbayar, tidak ada batas tanggapan selain batas yang Anda atur sendiri, dan tidak ada iklan. Kodenya terbuka di GitHub.") },
+    { q: t("Do my respondents need to sign up?", "Apakah responden perlu mendaftar?"), a: t("No. They open the link, answer and press Submit. Only you need an account, to build forms and read the answers.", "Tidak. Mereka membuka tautan, menjawab, lalu menekan Kirim. Hanya Anda yang perlu akun, untuk membuat formulir dan membaca jawaban.") },
+    { q: t("What does \"locked\" mean in practice?", "Apa maksud \"dikunci\" dalam praktiknya?"), a: t("Each answer is stored with a short code computed from its content and from the answer before it. Changing or removing any answer later breaks the codes after it, and the public check page shows exactly where. A copy of the codes also goes to Solana devnet, a public test network, so the check does not rely on our database alone. No wallet or real money is involved.", "Setiap jawaban disimpan bersama kode pendek yang dihitung dari isinya dan dari jawaban sebelumnya. Jika satu jawaban diubah atau dihapus, kode sesudahnya tidak cocok lagi, dan halaman pemeriksaan publik menunjukkan letaknya. Salinan kode juga dikirim ke Solana devnet, jaringan uji publik, sehingga pemeriksaan tidak hanya bergantung pada basis data kami. Tidak perlu dompet dan tidak ada uang sungguhan.") },
+    { q: t("Can I test my form before sharing it?", "Bisakah saya menguji formulir sebelum dibagikan?"), a: t("Yes. Use Preview in the editor. Answers sent from a test link are kept apart from real ones and left out of the counts and exports.", "Bisa. Pakai Pratinjau di editor. Jawaban dari tautan uji dipisahkan dari jawaban asli dan tidak ikut dihitung maupun diekspor.") },
+    { q: t("Can I delete a form or my account?", "Bisakah saya menghapus formulir atau akun?"), a: t("Yes, both. A deleted form's link stops working at once. Locked answers cannot be erased from the record, so they are detached and hidden instead.", "Bisa, keduanya. Tautan formulir yang dihapus langsung berhenti bekerja. Jawaban yang sudah dikunci tidak bisa dihapus dari catatan, jadi jawaban itu dilepas dan disembunyikan.") },
+    { q: t("What do you store about respondents?", "Apa yang disimpan tentang responden?"), a: t("Their answers, the time, a scrambled network address and device marker used only to limit repeat submissions, and the browser name. No name or email unless your form asks for it.", "Jawaban, waktu, alamat jaringan dan penanda perangkat yang sudah diacak untuk membatasi kiriman berulang, serta nama browser. Tidak ada nama atau email kecuali formulir Anda menanyakannya.") },
   ];
 
   return (
@@ -50,7 +77,7 @@ export default async function Beranda({ searchParams }: { searchParams: { lang?:
       <Gerak />
       <header className="bilah-atas">
         <a href="/" className="merek"><img src="/logo.svg" alt="" width={28} height={28} /> <span translate="no" className="notranslate">Tallyseal</span></a>
-        <nav className="nav-dasbor sembunyi-hp" aria-label="Main"><a href="#cara">{t("How it works", "Cara kerja")}</a><a href="#coba">{t("Try it", "Coba")}</a><a href="#bukti">{t("Checking", "Pemeriksaan")}</a><a href="#tanya">FAQ</a></nav>
+        <nav className="nav-dasbor sembunyi-hp" aria-label="Main"><a href="#fitur">{t("Features", "Fitur")}</a><a href="#cara">{t("How it works", "Cara kerja")}</a><a href="#template">{t("Templates", "Template")}</a><a href="#tanya">FAQ</a></nav>
         <div className="bilah-kanan">
           <PilihBahasa bahasa={b} />
           <PilihTema label={t("Switch light or dark theme", "Ganti tema terang atau gelap")} />
@@ -61,14 +88,14 @@ export default async function Beranda({ searchParams }: { searchParams: { lang?:
       <main>
         <section className="hero">
           <div className="hero-teks">
-            <p className="sapa">{t("For students and researchers", "Untuk mahasiswa dan peneliti")}</p>
-            <h1>{t("Questionnaires people actually finish, with answers nobody can quietly change.", "Kuesioner yang enak diisi, dengan jawaban yang tidak bisa diubah diam-diam.")}</h1>
-            <p className="hero-sub">{t("Make a form the way you already know, share the link, and collect answers. Every answer is sealed the moment it arrives, so your examiner can check the data for themselves.", "Buat formulir seperti biasa, bagikan tautannya, lalu kumpulkan jawaban. Setiap jawaban langsung disegel saat masuk, sehingga penguji bisa memeriksa sendiri keaslian datanya.")}</p>
+            <p className="sapa">{t("Free form builder. No ads.", "Pembuat formulir gratis. Tanpa iklan.")}</p>
+            <h1>{t("Forms and questionnaires people actually finish, with answers nobody can quietly change.", "Formulir dan kuesioner yang enak diisi, dengan jawaban yang tidak bisa diubah diam-diam.")}</h1>
+            <p className="hero-sub">{t("Everything you expect from a form builder: question types, skip logic, scoring, schedules, QR codes and exports. Every answer is locked when it arrives, so anyone can check your data later.", "Semua yang Anda harapkan dari pembuat formulir: jenis pertanyaan, logika lompat, skor, jadwal, kode QR, dan ekspor. Setiap jawaban dikunci saat masuk, sehingga siapa pun bisa memeriksa data Anda nanti.")}</p>
             <div className="baris-tombol">
-              <a className="tombol-utama besar" href="/daftar">{t("Create your own form", "Buat formulir sendiri")}</a>
-              <a className="tombol-kedua besar" href={`/f/${SLUG_SUS}?uji=1`}>{t("Try a demo form", "Coba formulir demo")}</a>
+              <a className="tombol-utama besar" href="/daftar">{t("Create a form", "Buat formulir")}</a>
+              <a className="tombol-kedua besar" href="#video">{t("Watch the 1-minute tour", "Tonton tur 1 menit")}</a>
             </div>
-            <p className="catatan-hero redup kecil">{t("Free, no card. The demo is a 10-item SUS questionnaire; demo answers go to a separate test chain and are never counted.", "Gratis, tanpa kartu. Demo berupa kuesioner SUS 10 butir; jawaban demo masuk rantai uji terpisah dan tidak pernah dihitung.")} <a href={`/v/${SLUG_SUS}`}>{t("See its check page", "Lihat halaman pemeriksaannya")}</a></p>
+            <p className="catatan-hero redup kecil">{t("Free account, no card. Your respondents never need one.", "Akun gratis, tanpa kartu. Responden tidak perlu akun.")}</p>
           </div>
           <div className="panggung-3d" aria-hidden="true">
             <div className="miring-3d">
@@ -90,82 +117,77 @@ export default async function Beranda({ searchParams }: { searchParams: { lang?:
           </div>
         </section>
 
-        {st && (
-          <section className="pita-angka" aria-label={t("Live numbers from the example SUS questionnaire", "Angka langsung dari kuesioner SUS contoh")} data-rv>
-            <div><b className="tnum">{st.nyata}</b><span>{t("real responses on the example SUS form", "tanggapan asli di formulir SUS contoh")}</span></div>
-            <div><b className="tnum">{st.uji}</b><span>{t("test responses, kept on a separate chain", "tanggapan uji, di rantai terpisah")}</span></div>
-            <div><b className={st.status === "UTUH" ? "angka-utuh" : "angka-rusak"}>{st.status === "UTUH" ? t("INTACT", "UTUH") : t("BROKEN", "RUSAK")}</b><span>{t("chain status, recalculated for this page", "status rantai, dihitung ulang untuk halaman ini")}</span></div>
-            <div><b className="tnum">{st.jangkar}</b><span>{st.signatureTerakhir
-              ? <>{t("answers anchored on Solana devnet. Latest: ", "jawaban dijangkarkan di Solana devnet. Terakhir: ")}<a href={`https://explorer.solana.com/tx/${st.signatureTerakhir}?cluster=devnet`} target="_blank" rel="noopener noreferrer">{st.waktuTerakhir ? tgl(st.waktuTerakhir) : t("view", "lihat")}</a></>
-              : t("answers anchored on Solana devnet", "jawaban dijangkarkan di Solana devnet")}</span></div>
-          </section>
-        )}
+        <section className="pita-fakta" aria-label={t("At a glance", "Sekilas")} data-rv>
+          <div><b>0</b><span>{t("ads, ever", "iklan, selamanya")}</span></div>
+          <div><b>13</b><span>{t("question types", "jenis pertanyaan")}</span></div>
+          <div><b>7</b><span>{t("ready templates", "template siap pakai")}</span></div>
+          <div><b>200+</b><span>{t("languages", "bahasa")}</span></div>
+        </section>
+
+        <section id="produk" className="bagian-landing">
+          <p className="label-landing" data-rv>{t("The product", "Produknya")}</p>
+          <h2 data-rv>{t("Four screens do all the work.", "Empat layar mengerjakan semuanya.")}</h2>
+          <div className="galeri-layar">
+            {layar.map((x, i) => (
+              <figure key={x.src} className="layar" data-rv style={{ ["--i" as string]: i }}>
+                <div className="bingkai-layar"><img src={x.src} alt={x.j} width={1280} height={800} loading="lazy" /></div>
+                <figcaption><b>{x.j}</b> <span className="redup">{x.d}</span></figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+
+        <section id="fitur" className="bagian-landing">
+          <p className="label-landing" data-rv>{t("Features", "Fitur")}</p>
+          <h2 data-rv>{t("What you would look for in Google Forms, Microsoft Forms, Tally or Typeform, in one free tool.", "Yang biasa dicari di Google Forms, Microsoft Forms, Tally, atau Typeform, dalam satu alat gratis.")}</h2>
+          <div className="grid-fitur-rapat">
+            {fitur.map((x, i) => (
+              <div key={x.j} className="sel-fitur" data-rv style={{ ["--i" as string]: i % 3 }}>
+                <h3>{x.j}</h3><p className="redup">{x.d}</p>
+              </div>
+            ))}
+          </div>
+        </section>
 
         <section id="cara" className="bagian-landing">
           <p className="label-landing" data-rv>{t("How it works", "Cara kerja")}</p>
-          <h2 data-rv>{t("Four steps, and the last one is for your examiner.", "Empat langkah, dan langkah terakhir untuk penguji Anda.")}</h2>
+          <h2 data-rv>{t("From blank page to clean data in four steps.", "Dari halaman kosong ke data rapi dalam empat langkah.")}</h2>
           <ol className="langkah">
             {langkah.map((x, i) => <li key={i} data-rv style={{ ["--i" as string]: i }}><span className="nomor-langkah">{i + 1}</span><h3>{x.j}</h3><p>{x.d}</p></li>)}
           </ol>
         </section>
 
         <section id="video" className="bagian-landing">
-          <p className="label-landing" data-rv>{t("Walkthrough", "Panduan singkat")}</p>
-          <h2 data-rv>{t("See it once from start to finish.", "Lihat sekali dari awal sampai akhir.")}</h2>
+          <p className="label-landing" data-rv>{t("Tour", "Tur")}</p>
+          <h2 data-rv>{t("Watch a form go from template to first response.", "Lihat formulir dari template sampai tanggapan pertama.")}</h2>
           <div className="bingkai-video" data-rv>
-            <VideoPanduan label={t("Play the walkthrough (under a minute)", "Putar panduan (kurang dari semenit)")} gagal={t("Your browser cannot play this video.", "Browser Anda tidak dapat memutar video ini.")} unduh={t("Download it", "Unduh videonya")} />
+            <VideoPanduan label={t("Play the tour (about a minute)", "Putar tur (sekitar semenit)")} gagal={t("Your browser cannot play this video.", "Browser Anda tidak dapat memutar video ini.")} unduh={t("Download it", "Unduh videonya")} />
           </div>
-          <p className="redup kecil">{t("Recorded on the live site: landing page, language and theme switch, the SUS form, the receipt, and the check page.", "Direkam di situs langsung: halaman depan, ganti bahasa dan tema, formulir SUS, bukti pengisian, dan halaman pemeriksaan.")}</p>
+          <p className="redup kecil">{t("Recorded on the live site with a fresh account: sign up, pick a template, publish, answer on a phone-sized screen, read the summary, share.", "Direkam di situs langsung dengan akun baru: daftar, pilih template, terbitkan, isi di layar seukuran HP, baca ringkasan, bagikan.")}</p>
         </section>
 
-        <section id="coba" className="bagian-landing">
-          <p className="label-landing" data-rv>{t("Try a question", "Coba satu pertanyaan")}</p>
-          <h2 data-rv>{t("Seven question types. Answer one and watch what gets sealed.", "Tujuh jenis pertanyaan. Jawab satu dan lihat apa yang disegel.")}</h2>
-          <div data-rv><GaleriPertanyaan bahasa={b} /></div>
-        </section>
-
-        <section id="bukti" className="bagian-landing dua-kolom">
-          <div data-rv>
-            <p className="label-landing">{t("Checking", "Pemeriksaan")}</p>
-            <h2>{t("Try changing an answer", "Coba ubah satu jawaban")}</h2>
-            <p className="redup">{t("Here are three sealed answers. Edit any of them and watch the seal break from that point on. The check page does the same calculation on your real data.", "Di sini ada tiga jawaban yang sudah disegel. Ubah salah satunya, lalu lihat segelnya putus mulai dari jawaban itu. Halaman pemeriksaan melakukan hitungan yang sama pada data asli Anda.")}</p>
-            <ul className="daftar-cek">
-              <li>{t("Each stored answer still matches its fingerprint.", "Setiap jawaban tersimpan masih cocok dengan sidik jarinya.")}</li>
-              <li>{t("No answer is missing or moved in the sequence.", "Tidak ada jawaban yang hilang atau berpindah urutan.")}</li>
-              <li>{t("A public copy of the fingerprints on Solana devnet agrees with the database.", "Salinan publik sidik jari di Solana devnet sama dengan basis data.")}</li>
-              <li>{t("A respondent can confirm their own answer is still there.", "Responden dapat memastikan jawabannya sendiri masih ada.")}</li>
-            </ul>
-          </div>
-          <div className="kartu" data-rv>
-            <DemoRantai bahasa={b} />
+        <section id="template" className="bagian-landing">
+          <p className="label-landing" data-rv>{t("Templates", "Template")}</p>
+          <h2 data-rv>{t("Start from something that already works.", "Mulai dari yang sudah terbukti.")}</h2>
+          <div className="grid-fitur">
+            {template.map(([j, d]) => <div key={j} className="kartu kartu-angkat" data-rv><h3>{j}</h3><p className="redup">{d}</p></div>)}
           </div>
         </section>
 
         <section id="banding" className="bagian-landing">
           <p className="label-landing" data-rv>{t("Compared", "Perbandingan")}</p>
-          <h2 data-rv>{t("What changes compared with an ordinary online form.", "Apa bedanya dengan formulir online biasa.")}</h2>
+          <h2 data-rv>{t("What changes compared with a typical online form.", "Apa bedanya dengan formulir online pada umumnya.")}</h2>
           <div className="tabel-gulir" data-rv>
             <table className="tabel-banding">
-              <thead><tr><th scope="col"><span className="sr">{t("Feature", "Fitur")}</span></th><th scope="col">{t("Ordinary online form", "Formulir online biasa")}</th><th scope="col" translate="no" className="notranslate">Tallyseal</th></tr></thead>
+              <thead><tr><th scope="col"><span className="sr">{t("Feature", "Fitur")}</span></th><th scope="col">{t("Typical online form", "Formulir online umumnya")}</th><th scope="col" translate="no" className="notranslate">Tallyseal</th></tr></thead>
               <tbody>{banding.map(([a, c, d]) => <tr key={a}><th scope="row">{a}</th><td>{c}</td><td>{d}</td></tr>)}</tbody>
             </table>
           </div>
         </section>
 
-        <section id="template" className="bagian-landing">
-          <p className="label-landing" data-rv>{t("Templates", "Template")}</p>
-          <h2 data-rv>{t("Start from the instrument your thesis already uses.", "Mulai dari instrumen yang sudah dipakai skripsi Anda.")}</h2>
-          <div className="grid-fitur">
-            <div className="kartu kartu-angkat" data-rv><h3>System Usability Scale</h3><p className="redup">{t("Ten statements on a 1 to 5 scale. The SUS score is calculated for you.", "Sepuluh pernyataan skala 1 sampai 5. Skor SUS dihitung otomatis.")}</p></div>
-            <div className="kartu kartu-angkat" data-rv><h3>I-CVI</h3><p className="redup">{t("Experts rate each item from 1 to 4; the item index and average are shown per item.", "Pakar menilai setiap butir dari 1 sampai 4; indeks butir dan reratanya tampil per butir.")}</p></div>
-            <div className="kartu kartu-angkat" data-rv><h3>{t("Likert grid", "Petak Likert")}</h3><p className="redup">{t("Agreement statements in one grid, with averages per group.", "Pernyataan setuju dalam satu petak, dengan rerata per kelompok.")}</p></div>
-            <div className="kartu kartu-angkat" data-rv><h3>{t("Excel-ready export", "Ekspor siap Excel")}</h3><p className="redup">{t("Download CSV or JSON for your thesis appendix, with the seal of every answer included.", "Unduh CSV atau JSON untuk lampiran skripsi, lengkap dengan segel setiap jawaban.")}</p></div>
-          </div>
-        </section>
-
         <section id="teruji" className="bagian-landing">
           <p className="label-landing" data-rv>{t("Tested", "Teruji")}</p>
-          <h2 data-rv>{t("Checked before you see it. Every result links to its test.", "Diperiksa sebelum Anda lihat. Setiap hasil bertaut ke ujinya.")}</h2>
+          <h2 data-rv>{t("Every claim on this page links to the test behind it.", "Setiap klaim di halaman ini bertaut ke uji di baliknya.")}</h2>
           <div className="grid-bukti">
             {bukti.map((x) => (
               <a key={x.j} className="kartu kartu-bukti" href={x.href} target="_blank" rel="noopener noreferrer" data-rv>
@@ -186,13 +208,13 @@ export default async function Beranda({ searchParams }: { searchParams: { lang?:
         </section>
 
         <section className="bagian-landing ajakan" data-rv>
-          <h2>{t("Start from a template and share it today.", "Mulai dari template dan bagikan hari ini.")}</h2>
+          <h2>{t("Make your first form in the next five minutes.", "Buat formulir pertama Anda dalam lima menit ke depan.")}</h2>
           <div className="baris-tombol"><a className="tombol-utama besar" href="/daftar">{t("Create a free account", "Buat akun gratis")}</a><a className="tombol-kedua besar" href="/masuk">{t("Sign in", "Masuk")}</a></div>
         </section>
       </main>
       <footer className="kaki">
         <span translate="no" className="notranslate">Tallyseal</span>
-        <span className="redup kecil">{t("Seals use Solana devnet only. No real money is involved.", "Segel hanya memakai Solana devnet. Tidak melibatkan uang sungguhan.")}</span>
+        <span className="redup kecil">{t("Free and ad-free. Public copies of answer codes use Solana devnet, a test network; no real money is involved.", "Gratis dan tanpa iklan. Salinan publik kode jawaban memakai Solana devnet, jaringan uji; tidak melibatkan uang sungguhan.")}</span>
         <a className="kecil" href={REPO}>GitHub</a>
       </footer>
     </div>

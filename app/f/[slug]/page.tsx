@@ -22,7 +22,8 @@ export default async function HalamanForm({ params, searchParams }: { params: { 
   const tutup = await alasanTutup(f);
   const kuki = cookies().get("ts_lang")?.value;
   const bahasa = (searchParams.lang === "en" || searchParams.lang === "id" ? searchParams.lang : kuki === "en" || kuki === "id" ? kuki : v?.skema.bahasa || "en") as "en" | "id";
-  const kendali = (
+  const sematan = searchParams.sematan === "1";
+  const kendali = sematan ? null : (
     <div className="kendali-form">
       <PilihBahasa bahasa={bahasa} />
       <PilihTema label={bahasa === "id" ? "Ganti tema terang atau gelap" : "Switch light or dark theme"} />

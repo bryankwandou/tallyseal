@@ -54,6 +54,10 @@ export default function FormPengaturan({ formId, csrf, awal, slug, bahasa, statu
           {status === "arsip"
             ? <button type="button" className="tombol-kedua" onClick={async () => { await kirim({ aksi: "pulihkan" }); location.reload(); }}>{t("Restore from archive", "Pulihkan dari arsip")}</button>
             : <button type="button" className="tombol-kedua" onClick={async () => { await kirim({ aksi: "arsip" }); location.reload(); }}>{t("Archive", "Arsipkan")}</button>}
+          <button type="button" className="tombol-bahaya" onClick={async () => {
+            if (!confirm(t("Delete this form? Its link stops working. Sealed responses stay in the evidence log but are no longer shown.", "Hapus formulir ini? Tautannya berhenti bekerja. Tanggapan bersegel tetap ada di catatan bukti tetapi tidak ditampilkan lagi."))) return;
+            const { ok } = await kirim({ aksi: "hapus" }); if (ok) location.href = "/dasbor";
+          }}>{t("Delete form", "Hapus formulir")}</button>
         </div>
       </section>
     </div>

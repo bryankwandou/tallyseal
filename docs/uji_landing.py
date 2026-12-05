@@ -33,26 +33,15 @@ with sync_playwright() as p:
             cek(f"{tag}: tidak bisa digulir ke samping", lebar[0] <= lebar[1], str(lebar))
             tersembunyi = page.evaluate("Array.from(document.querySelectorAll('[data-rv]')).filter(e => getComputedStyle(e).opacity !== '1').length")
             cek(f"{tag}: semua bagian tampil setelah digulir", tersembunyi == 0, f"{tersembunyi} masih tersembunyi")
-            for sel in ["#cara", "#video", "#coba", "#bukti", "#banding", "#template", "#teruji", "#tanya", ".pita-angka"]:
+            for sel in ["#produk", "#fitur", "#cara", "#video", "#template", "#banding", "#teruji", "#tanya", ".pita-fakta"]:
                 cek(f"{tag}: ada {sel}", page.locator(sel).count() == 1)
-            # Galeri: ganti tab dan pastikan sidik jari berubah
-            page.locator("#coba").scroll_into_view_if_needed()
-            h1 = page.locator(".sidik-galeri").inner_text()
-            page.locator(".skala-galeri label", has_text="2").click()
-            page.wait_for_timeout(300)
-            h2 = page.locator(".sidik-galeri").inner_text()
-            cek(f"{tag}: skala mengubah sidik jari", h1 != h2 and len(h2) == 64, f"{h1[:8]} -> {h2[:8]}")
-            page.locator("#tab-singkat").click()
-            page.locator("#g-singkat").fill("Teknik Informatika")
-            page.wait_for_timeout(300)
-            cek(f"{tag}: isian singkat tersimpan", "Teknik Informatika" in page.locator(".simpan-galeri pre").inner_text())
-            page.locator("#tab-singkat").focus()
-            page.keyboard.press("ArrowRight")
-            cek(f"{tag}: tab bisa dipindah dengan panah", page.locator("#tab-ganda").get_attribute("aria-selected") == "true")
-            # Demo rantai: ubah jawaban kedua, rantai putus dari #2
-            page.locator("#demo-1").fill('{"q1":1,"q2":1}')
-            page.wait_for_timeout(400)
-            cek(f"{tag}: demo memutus segel", page.locator(".mata-rantai.putus").count() == 2)
+            # Bersih: tanpa formulir demo dan tanpa tautan ke formulir milik orang lain
+            cek(f"{tag}: tanpa formulir demo di halaman depan", page.locator("main form, main input, main textarea").count() == 0)
+            cek(f"{tag}: tanpa tautan ke formulir orang lain", page.locator("a[href^='/f/'], a[href^='/v/']").count() == 0)
+            # Layar produk: semua gambar termuat
+            gambar = page.evaluate("Array.from(document.querySelectorAll('.galeri-layar img')).map(i => [i.getAttribute('src'), i.complete && i.naturalWidth > 0])")
+            cek(f"{tag}: 4 layar produk termuat", len(gambar) == 4 and all(g[1] for g in gambar), str([g[0] for g in gambar if not g[1]]))
+            cek(f"{tag}: tombol utama menuju pendaftaran", page.locator(".hero-landing a[href='/daftar'], a.tombol-utama.besar[href='/daftar']").count() >= 1)
             page.locator(".sampul-video").click()
             page.wait_for_timeout(500)
             cek(f"{tag}: tombol putar memasang video", page.locator("#video video").count() == 1)

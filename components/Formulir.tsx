@@ -456,6 +456,21 @@ function Pertanyaan({ it, nilai, ubah, galat, k, benih }: { it: Item; nilai: Nil
     case "skala": {
       const sk = it.skala || { min: 1, maks: 5 };
       const angka = Array.from({ length: sk.maks - sk.min + 1 }, (_, i) => sk.min + i);
+      if (sk.bintang) {
+        const pilih = typeof nilai === "number" ? nilai : 0;
+        isi = (
+          <div className="bintang" role="radiogroup" aria-labelledby={idJudul} aria-invalid={!!galat} aria-describedby={desc} aria-required={it.wajib}>
+            {angka.map((n) => (
+              <label key={n} className={n <= pilih ? "penuh" : ""}>
+                <input type="radio" name={it.id} value={n} checked={nilai === n} onChange={() => ubah(n)} aria-label={`${n} / ${sk.maks}${n === sk.min && sk.labelMin ? ` (${sk.labelMin})` : n === sk.maks && sk.labelMaks ? ` (${sk.labelMaks})` : ""}`} />
+                <svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path d="M12 2.8l2.8 5.7 6.3.9-4.6 4.4 1.1 6.3L12 17.1l-5.6 3 1.1-6.3L2.9 9.4l6.3-.9z" /></svg>
+              </label>
+            ))}
+            {(sk.labelMin || sk.labelMaks) && <span className="label-bintang redup kecil">{pilih ? (pilih === sk.min ? sk.labelMin : pilih === sk.maks ? sk.labelMaks : "") : ""}</span>}
+          </div>
+        );
+        break;
+      }
       isi = (
         <div className="skala" role="radiogroup" aria-labelledby={idJudul} aria-invalid={!!galat} aria-describedby={desc} aria-required={it.wajib}>
           <span className="label-ujung kiri">{sk.labelMin}</span>

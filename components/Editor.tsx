@@ -192,10 +192,11 @@ function EditorItem({ it, t, tujuan, ubah, naik, turun, hapus, gandakan, ganti }
 
       {it.jenis === "skala" && it.skala && (
         <div className="grid-pengaturan">
-          <label className="medan">{t("From", "Dari")}<select value={it.skala.min} onChange={(e) => ubah((x) => { x.skala!.min = Number(e.target.value); })}><option value={0}>0</option><option value={1}>1</option></select></label>
+          <label className="medan">{t("From", "Dari")}<select value={it.skala.min} onChange={(e) => ubah((x) => { x.skala!.min = Number(e.target.value); if (x.skala!.min !== 1) delete x.skala!.bintang; })}><option value={0}>0</option><option value={1}>1</option></select></label>
           <label className="medan">{t("To", "Sampai")}<select value={it.skala.maks} onChange={(e) => ubah((x) => { x.skala!.maks = Number(e.target.value); })}>{[2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => <option key={n} value={n}>{n}</option>)}</select></label>
           <label className="medan">{t("Left label", "Label kiri")}<input value={it.skala.labelMin || ""} onChange={(e) => ubah((x) => { x.skala!.labelMin = e.target.value; })} /></label>
           <label className="medan">{t("Right label", "Label kanan")}<input value={it.skala.labelMaks || ""} onChange={(e) => ubah((x) => { x.skala!.labelMaks = e.target.value; })} /></label>
+          <label className="baris-centang"><input type="checkbox" checked={!!it.skala.bintang} disabled={it.skala.min !== 1} onChange={(e) => ubah((x) => { if (e.target.checked) x.skala!.bintang = true; else delete x.skala!.bintang; })} /> <span>{t("Show as stars (scale must start at 1)", "Tampilkan sebagai bintang (skala harus mulai dari 1)")}</span></label>
         </div>
       )}
 

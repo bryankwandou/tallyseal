@@ -26,7 +26,7 @@ export interface Item {
   lainnya?: boolean;
   acak?: boolean;
   lompatAktif?: boolean;
-  skala?: { min: number; maks: number; labelMin?: string; labelMaks?: string };
+  skala?: { min: number; maks: number; labelMin?: string; labelMaks?: string; bintang?: boolean };
   baris?: Baris[];
   kolom?: Kolom[];
   validasi?: Validasi;

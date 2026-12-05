@@ -48,6 +48,7 @@ async function migrasi() {
   await q`CREATE TABLE IF NOT EXISTS ts_crash (
     id text PRIMARY KEY, waktu timestamptz NOT NULL DEFAULT now(), sumber text NOT NULL, rute text, pesan text NOT NULL,
     stack text, ua text, pengguna text, id_permintaan text, selesai boolean NOT NULL DEFAULT false)`;
+  await q`CREATE TABLE IF NOT EXISTS ts_meta (kunci text PRIMARY KEY, nilai text, waktu timestamptz NOT NULL DEFAULT now())`;
   // Tabel bukti hanya boleh ditambah. Ubah dan hapus ditolak oleh basis data, bukan hanya oleh aplikasi.
   await q`CREATE OR REPLACE FUNCTION ts_tolak_ubah() RETURNS trigger LANGUAGE plpgsql AS $$
     BEGIN RAISE EXCEPTION 'tabel % hanya boleh ditambah (append-only)', TG_TABLE_NAME; END $$`;
@@ -61,6 +62,16 @@ async function migrasi() {
       END IF;
     END $$`);
   }
+}
+
+/** Pembersihan sekali jalan: akun uji otomatis (uji-*@example.com) dan formulir uji yang dulu tertinggal di produksi. */
+export async function bersihkanSisaUji(hapusAkun: (id: string) => Promise<void>) {
+  const q = sql();
+  const sudah = await q`SELECT 1 FROM ts_meta WHERE kunci = 'bersih_uji_v1'`;
+  if (sudah.length) return;
+  const akun = await q`SELECT id FROM ts_pengguna WHERE email LIKE 'uji-%@example.com' AND peran <> 'super'`;
+  for (const a of akun) await hapusAkun(a.id as string);
+  await q`INSERT INTO ts_meta (kunci, nilai) VALUES ('bersih_uji_v1', ${String(akun.length)}) ON CONFLICT (kunci) DO NOTHING`;
 }
 
 export const idBaru = (awal: string) =>

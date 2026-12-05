@@ -9,7 +9,7 @@ export default async function Profil() {
     <div className="lebar-isi sempit-editor">
       <h1 className="judul-halaman">{b === "id" ? "Profil" : "Profile"}</h1>
       <p className="redup">{u.email} · {u.peran === "super" ? "super-admin" : b === "id" ? "pengguna" : "user"}</p>
-      <FormProfil nama={u.nama} csrf={tokenCsrf()} bahasa={b} />
+      <FormProfil nama={u.nama} csrf={tokenCsrf()} bahasa={b} bisaHapus={u.peran !== "super"} />
     </div>
   );
 }

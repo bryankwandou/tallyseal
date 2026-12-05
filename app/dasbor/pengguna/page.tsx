@@ -9,7 +9,7 @@ export default async function Pengguna() {
   if (!u || u.peran !== "super") notFound();
   const b = bahasaUi();
   const t = (en: string, id: string) => (b === "id" ? id : en);
-  const r = await sql()`SELECT p.id, p.email, p.nama, p.peran, p.dibuat, (SELECT count(*)::int FROM ts_form f WHERE f.pemilik = p.id) AS form FROM ts_pengguna p ORDER BY p.dibuat`;
+  const r = await sql()`SELECT p.id, p.email, p.nama, p.peran, p.dibuat, (SELECT count(*)::int FROM ts_form f WHERE f.pemilik = p.id) AS form FROM ts_pengguna p WHERE p.peran <> 'dihapus' ORDER BY p.dibuat`;
   const csrf = tokenCsrf();
   return (
     <div className="lebar-isi">

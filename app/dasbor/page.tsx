@@ -1,7 +1,7 @@
 import { penggunaSaatIni, tokenCsrf } from "@/lib/auth";
 import { bahasaUi } from "@/lib/bahasa-ui";
 import { daftarForm, PENGATURAN_AWAL } from "@/lib/form";
-import { pastikanFormSus } from "@/lib/seed";
+import { klaimFormSus, pastikanFormSus } from "@/lib/seed";
 import BuatForm from "@/components/BuatForm";
 
 export const dynamic = "force-dynamic";
@@ -9,6 +9,7 @@ export const dynamic = "force-dynamic";
 export default async function Beranda({ searchParams }: { searchParams: { q?: string; urut?: string; status?: string } }) {
   const u = (await penggunaSaatIni())!;
   if (u.peran === "super") await pastikanFormSus(u.id);
+  await klaimFormSus(u);
   const b = bahasaUi();
   const t = (en: string, id: string) => (b === "id" ? id : en);
   const q = (searchParams.q || "").toLowerCase().trim();
@@ -25,8 +26,11 @@ export default async function Beranda({ searchParams }: { searchParams: { q?: st
   if (searchParams.urut === "jumlah") daftar.sort((a, c) => c.jumlah - a.jumlah);
   const template = [
     { id: "kosong", nama: t("Blank form", "Formulir kosong"), ket: t("Start from one question.", "Mulai dari satu pertanyaan.") },
-    { id: "sus", nama: "System Usability Scale", ket: t("10 items, standard SUS scoring.", "10 butir, skor SUS standar.") },
-    { id: "icvi", nama: t("Expert validation (I-CVI)", "Validasi pakar (I-CVI)"), ket: t("10 indicators rated 1 to 4.", "10 indikator, skala 1 sampai 4.") },
+    { id: "sus", nama: "System Usability Scale", ket: t("The standard 10 items, scored 0 to 100.", "10 butir standar, skor 0 sampai 100.") },
+    { id: "umpan", nama: t("Customer feedback", "Umpan balik pelanggan"), ket: t("Recommendation score, satisfaction, open comments.", "Skor rekomendasi, kepuasan, komentar terbuka.") },
+    { id: "daftar", nama: t("Event registration", "Pendaftaran acara"), ket: t("Name, email, session choice, dietary needs.", "Nama, email, pilihan sesi, kebutuhan makanan.") },
+    { id: "evaluasi", nama: t("Course evaluation", "Evaluasi perkuliahan"), ket: t("Agreement grid plus an overall rating.", "Petak persetujuan dan penilaian keseluruhan.") },
+    { id: "icvi", nama: t("Expert validation (I-CVI)", "Validasi pakar (I-CVI)"), ket: t("Items rated 1 to 4, I-CVI per item.", "Butir dinilai 1 sampai 4, I-CVI per butir.") },
     { id: "likert", nama: t("Likert scale", "Skala Likert"), ket: t("Grid of agreement statements.", "Petak pernyataan setuju/tidak.") },
   ];
   return (
