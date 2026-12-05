@@ -20,6 +20,8 @@ interface Props {
   hashSkema?: string;
   /** Sembunyikan baris jangkar blockchain dari bukti responden (jangkar tetap dicatat dan bisa diperiksa peneliti). */
   tanpaJangkar?: boolean;
+  /** Alamat https tujuan setelah tanggapan tersimpan. */
+  alihkan?: string | null;
 }
 
 const acakDenganBenih = <T,>(arr: T[], benih: number): T[] => {
@@ -42,7 +44,7 @@ function teksGalat(k: Kamus, g?: Galat): string {
   return typeof f === "function" ? f(g.nilai ?? 0) : f;
 }
 
-export default function Formulir({ skema, slug, bahasa, uji = false, pratinjau = false, isiAwal, hashSkema = "", tanpaJangkar = false }: Props) {
+export default function Formulir({ skema, slug, bahasa, uji = false, pratinjau = false, isiAwal, hashSkema = "", tanpaJangkar = false, alihkan = null }: Props) {
   const k = kamus(bahasa);
   const kunciDraf = `tallyseal:draf:${slug}:${hashSkema.slice(0, 12)}${uji ? ":uji" : ""}`;
   const [jawaban, setJawaban] = useState<Jawaban>(isiAwal || {});
@@ -81,6 +83,13 @@ export default function Formulir({ skema, slug, bahasa, uji = false, pratinjau =
     if (!muat.current || pratinjau || bukti) return;
     try { localStorage.setItem(kunciDraf, JSON.stringify({ jawaban, idx, riwayat, kunci })); } catch { /* penyimpanan peramban tidak tersedia */ }
   }, [jawaban, idx, riwayat, kunci, kunciDraf, pratinjau, bukti]);
+
+  // Pengalihan setelah kirim: tunggu sebentar agar responden sempat melihat bahwa jawabannya tersimpan.
+  useEffect(() => {
+    if (!bukti || !alihkan || pratinjau) return;
+    const w = setTimeout(() => { location.href = alihkan; }, 4000);
+    return () => clearTimeout(w);
+  }, [bukti, alihkan, pratinjau]);
 
   const bagian = skema.bagian[idx];
   const berikut = useMemo(() => bagianBerikut(skema, idx, jawaban), [skema, idx, jawaban]);
@@ -208,6 +217,7 @@ export default function Formulir({ skema, slug, bahasa, uji = false, pratinjau =
             <h1>{skema.judul}</h1>
             <p className="terekam">{skema.konfirmasi && skema.konfirmasi !== k.terekam ? skema.konfirmasi : k.terekam}</p>
             <svg className="centang-selesai" viewBox="0 0 52 52" aria-hidden><circle cx="26" cy="26" r="24" /><path d="M15 27l7 7 15-16" /></svg>
+            {alihkan && !pratinjau && <p className="redup">{k.dialihkan(new URL(alihkan).hostname)} <a href={alihkan}>{k.lanjutSekarang}</a></p>}
             <details className="detail-bukti">
               <summary>{k.rincianBukti}</summary>
               <dl className="bukti">
@@ -367,13 +377,14 @@ function Pertanyaan({ it, nilai, ubah, galat, k, benih }: { it: Item; nilai: Nil
   const teksNilai = typeof nilai === "string" || typeof nilai === "number" ? String(nilai) : "";
 
   switch (it.jenis) {
-    case "singkat": case "email": case "angka": case "tanggal": case "waktu": {
-      const tipe = { singkat: "text", email: "email", angka: "text", tanggal: "date", waktu: "time" }[it.jenis];
+    case "singkat": case "email": case "angka": case "tanggal": case "waktu": case "telepon": case "url": {
+      const tipe = { singkat: "text", email: "email", angka: "text", tanggal: "date", waktu: "time", telepon: "tel", url: "text" }[it.jenis];
       isi = (
         <input
           className="isian-garis"
           type={tipe}
-          inputMode={it.jenis === "angka" ? "decimal" : undefined}
+          inputMode={it.jenis === "angka" ? "decimal" : it.jenis === "url" ? "url" : undefined}
+          autoComplete={it.jenis === "telepon" ? "tel" : it.jenis === "email" ? "email" : it.jenis === "url" ? "url" : undefined}
           value={teksNilai}
           maxLength={it.validasi?.maksPanjang || 500}
           placeholder={it.jenis === "tanggal" || it.jenis === "waktu" ? undefined : bahasaJawaban(k)}
@@ -485,6 +496,39 @@ function Pertanyaan({ it, nilai, ubah, galat, k, benih }: { it: Item; nilai: Nil
             ))}
           </div>
           <span className="label-ujung kanan">{sk.labelMaks}</span>
+        </div>
+      );
+      break;
+    }
+    case "peringkat": {
+      const dicatat = Array.isArray(nilai) && nilai.length === opsi.length;
+      const urut = dicatat ? (nilai as string[]).map((x) => opsi.find((o) => o.id === x)).filter((o): o is NonNullable<typeof o> => !!o) : opsi;
+      const pindah = (i: number, arah: -1 | 1) => {
+        const a = urut.map((o) => o.id);
+        const j = i + arah;
+        if (j < 0 || j >= a.length) return;
+        [a[i], a[j]] = [a[j], a[i]];
+        ubah(a);
+      };
+      isi = (
+        <div role="group" aria-labelledby={idJudul} aria-describedby={desc} className="peringkat">
+          <ol>
+            {urut.map((o, i) => (
+              <li key={o.id} className="baris-peringkat">
+                <span className="nomor-peringkat tnum" aria-hidden="true">{i + 1}</span>
+                <span className="label-peringkat">{o.label}</span>
+                <button type="button" className="tombol-ikon" onClick={() => pindah(i, -1)} disabled={i === 0} aria-label={`${k.naik}: ${o.label}`}>
+                  <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 7l6 7H6z" /></svg>
+                </button>
+                <button type="button" className="tombol-ikon" onClick={() => pindah(i, 1)} disabled={i === urut.length - 1} aria-label={`${k.turun}: ${o.label}`}>
+                  <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 17l-6-7h12z" /></svg>
+                </button>
+              </li>
+            ))}
+          </ol>
+          {dicatat
+            ? <p className="redup kecil" role="status">{k.urutanDipakai}</p>
+            : <button type="button" className="tombol-kedua kecil" onClick={() => ubah(urut.map((o) => o.id))}>{k.pakaiUrutan}</button>}
         </div>
       );
       break;

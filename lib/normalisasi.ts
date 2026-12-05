@@ -1,7 +1,7 @@
 // Merapikan skema dari editor sebelum disimpan: hanya kolom yang dikenal, batas panjang, id unik.
 import type { Bagian, Item, JenisItem, KonfigSkor, Rumus, Skema } from "./skema";
 
-const JENIS: JenisItem[] = ["singkat", "paragraf", "pilihan", "centang", "dropdown", "skala", "petak_pilihan", "petak_centang", "tanggal", "waktu", "angka", "email", "info"];
+const JENIS: JenisItem[] = ["singkat", "paragraf", "pilihan", "centang", "dropdown", "skala", "petak_pilihan", "petak_centang", "tanggal", "waktu", "angka", "email", "info", "peringkat", "telepon", "url"];
 const str = (v: unknown, n: number) => (typeof v === "string" ? v.normalize("NFC").slice(0, n) : "");
 const id = (v: unknown) => str(v, 40).replace(/[^a-zA-Z0-9_-]/g, "");
 const num = (v: unknown) => (typeof v === "number" && Number.isFinite(v) ? v : undefined);
@@ -28,7 +28,7 @@ export function normalisasiSkema(masuk: unknown): { ok: true; skema: Skema } | {
       const it: Item = { id: unik(id(x?.id), "q"), jenis, judul: str(x?.judul, 1000) };
       if (x?.deskripsi) it.deskripsi = str(x.deskripsi, 5000);
       if (x?.wajib) it.wajib = true;
-      if (["pilihan", "centang", "dropdown"].includes(jenis)) {
+      if (["pilihan", "centang", "dropdown", "peringkat"].includes(jenis)) {
         const ids = new Set<string>();
         it.opsi = (Array.isArray(x?.opsi) ? x.opsi.slice(0, 100) : []).map((o: Record<string, unknown>, i: number) => {
           let oid = id(o?.id) || `o${i + 1}`;
@@ -40,9 +40,9 @@ export function normalisasiSkema(masuk: unknown): { ok: true; skema: Skema } | {
           return r;
         });
         if (!it.opsi!.length) it.opsi = [{ id: "o1", label: "Option 1" }];
-        if (x?.lainnya && jenis !== "dropdown") it.lainnya = true;
+        if (x?.lainnya && jenis !== "dropdown" && jenis !== "peringkat") it.lainnya = true;
         if (x?.acak) it.acak = true;
-        if (x?.lompatAktif && jenis !== "centang") it.lompatAktif = true;
+        if (x?.lompatAktif && (jenis === "pilihan" || jenis === "dropdown")) it.lompatAktif = true;
       }
       if (jenis === "skala") {
         const sk = (x?.skala || {}) as Record<string, unknown>;

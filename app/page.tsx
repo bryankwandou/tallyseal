@@ -2,6 +2,7 @@ import { bahasaUi } from "@/lib/bahasa-ui";
 import { PilihBahasa, PilihTema } from "@/components/Kendali";
 import Gerak from "@/components/landing/Gerak";
 import VideoPanduan from "@/components/landing/VideoPanduan";
+import RantaiSegel from "@/components/landing/RantaiSegel";
 
 const REPO = "https://github.com/bryankwandou/tallyseal";
 
@@ -10,7 +11,7 @@ export default function Beranda({ searchParams }: { searchParams: { lang?: strin
   const t = (en: string, id: string) => (b === "id" ? id : en);
 
   const langkah = [
-    { j: t("Write your questions", "Tulis pertanyaan"), d: t("Pick a template or start blank. Thirteen question types, sections, skip logic and scoring are all in one editor that saves as you type.", "Pilih template atau mulai dari kosong. Tiga belas jenis pertanyaan, bagian, logika lompat, dan skor ada dalam satu editor yang menyimpan otomatis.") },
+    { j: t("Write your questions", "Tulis pertanyaan"), d: t("Pick a template or start blank. Sixteen question types, sections, skip logic and scoring are all in one editor that saves as you type.", "Pilih template atau mulai dari kosong. Enam belas jenis pertanyaan, bagian, logika lompat, dan skor ada dalam satu editor yang menyimpan otomatis.") },
     { j: t("Share one link", "Bagikan satu tautan"), d: t("Send it on WhatsApp, print the QR code, or embed the form on your site. Respondents need no account and no app.", "Kirim lewat WhatsApp, cetak kode QR, atau sematkan formulir di situs Anda. Responden tidak perlu akun maupun aplikasi.") },
     { j: t("Collect clean answers", "Kumpulkan jawaban rapi"), d: t("Every answer is locked the moment it arrives. Summaries, charts and scores update on their own.", "Setiap jawaban dikunci saat masuk. Ringkasan, grafik, dan skor diperbarui sendiri.") },
     { j: t("Hand over the data", "Serahkan datanya"), d: t("Download CSV or JSON for your report, and send the public check page to anyone who needs to trust the numbers.", "Unduh CSV atau JSON untuk laporan, lalu kirim halaman pemeriksaan publik kepada siapa pun yang perlu memercayai angkanya.") },
@@ -24,11 +25,10 @@ export default function Beranda({ searchParams }: { searchParams: { lang?: strin
   ];
 
   const fitur = [
-    { j: t("13 question types", "13 jenis pertanyaan"), d: t("Short answer, paragraph, multiple choice, checkboxes, dropdown, linear scale, star rating, two kinds of grid, date, time, number and email.", "Jawaban singkat, paragraf, pilihan ganda, kotak centang, dropdown, skala linear, rating bintang, dua jenis petak, tanggal, waktu, angka, dan email.") },
-    { j: t("Sections and skip logic", "Bagian dan logika lompat"), d: t("Send people to a different section based on an answer, or end the form early.", "Arahkan responden ke bagian lain berdasarkan jawabannya, atau akhiri formulir lebih awal.") },
+    { j: t("16 question types", "16 jenis pertanyaan"), d: t("Short answer, paragraph, multiple choice, checkboxes, dropdown, linear scale, star rating, ranking, two kinds of grid, date, time, number, email, phone and website link.", "Jawaban singkat, paragraf, pilihan ganda, kotak centang, dropdown, skala linear, rating bintang, peringkat, dua jenis petak, tanggal, waktu, angka, email, telepon, dan tautan situs.") },    { j: t("Sections and skip logic", "Bagian dan logika lompat"), d: t("Send people to a different section based on an answer, or end the form early.", "Arahkan responden ke bagian lain berdasarkan jawabannya, atau akhiri formulir lebih awal.") },
     { j: t("Validation", "Validasi"), d: t("Required fields, length limits, number ranges, patterns, and a minimum or maximum number of ticks.", "Isian wajib, batas panjang, rentang angka, pola, serta jumlah centang minimal atau maksimal.") },
-    { j: t("Scoring built in", "Skor bawaan"), d: t("Reverse-scored items, totals, subscales and agreement shares. SUS and I-CVI work out of the box.", "Butir terbalik, total, subskala, dan proporsi persetujuan. SUS dan I-CVI langsung jalan.") },
-    { j: t("Schedules and limits", "Jadwal dan batas"), d: t("Close on a date, stop after a number of responses, or allow one response per device.", "Tutup pada tanggal tertentu, berhenti setelah sejumlah tanggapan, atau satu tanggapan per perangkat.") },
+    { j: t("Scoring built in", "Skor bawaan"), d: t("Reverse-scored items, totals, subscales and agreement shares. SUS, I-CVI and Net Promoter Score work out of the box.", "Butir terbalik, total, subskala, dan proporsi persetujuan. SUS, I-CVI, dan Net Promoter Score langsung jalan.") },
+    { j: t("Schedules and limits", "Jadwal dan batas"), d: t("Open and close on set dates, stop after a number of responses, allow one response per device, and send people to your own page afterwards.", "Buka dan tutup pada tanggal tertentu, berhenti setelah sejumlah tanggapan, satu tanggapan per perangkat, lalu arahkan responden ke halaman Anda sendiri.") },
     { j: t("Pre-filled links", "Tautan isian otomatis"), d: t("Build a link that opens the form with some answers already entered.", "Buat tautan yang membuka formulir dengan sebagian jawaban sudah terisi.") },
     { j: t("Share anywhere", "Bagikan ke mana saja"), d: t("Link, QR code, embed code, and one-tap sharing to WhatsApp, Telegram, email and X.", "Tautan, kode QR, kode sematan, dan bagikan sekali ketuk ke WhatsApp, Telegram, email, dan X.") },
     { j: t("Versions you can trust", "Versi yang bisa dipercaya"), d: t("Fixing a typo publishes a new version. Each answer remembers which version it was given against.", "Membetulkan salah ketik menerbitkan versi baru. Setiap jawaban mengingat versi yang dijawabnya.") },
@@ -119,7 +119,7 @@ export default function Beranda({ searchParams }: { searchParams: { lang?: strin
 
         <section className="pita-fakta" aria-label={t("At a glance", "Sekilas")} data-rv>
           <div><b>0</b><span>{t("ads, ever", "iklan, selamanya")}</span></div>
-          <div><b>13</b><span>{t("question types", "jenis pertanyaan")}</span></div>
+          <div><b>16</b><span>{t("question types", "jenis pertanyaan")}</span></div>
           <div><b>7</b><span>{t("ready templates", "template siap pakai")}</span></div>
           <div><b>200+</b><span>{t("languages", "bahasa")}</span></div>
         </section>
@@ -157,6 +157,14 @@ export default function Beranda({ searchParams }: { searchParams: { lang?: strin
           </ol>
         </section>
 
+        <section id="segel" className="bagian-landing">
+          <p className="label-landing" data-rv>{t("Locking", "Penguncian")}</p>
+          <h2 data-rv>{t("Try changing an answer after the fact.", "Coba ubah jawaban setelah tersimpan.")}</h2>
+          <div className="rantai-segel-bungkus" data-rv>
+            <RantaiSegel b={b} />
+          </div>
+        </section>
+
         <section id="video" className="bagian-landing">
           <p className="label-landing" data-rv>{t("Tour", "Tur")}</p>
           <h2 data-rv>{t("Watch a form go from template to first response.", "Lihat formulir dari template sampai tanggapan pertama.")}</h2>
@@ -170,7 +178,7 @@ export default function Beranda({ searchParams }: { searchParams: { lang?: strin
           <p className="label-landing" data-rv>{t("Templates", "Template")}</p>
           <h2 data-rv>{t("Start from something that already works.", "Mulai dari yang sudah terbukti.")}</h2>
           <div className="grid-fitur">
-            {template.map(([j, d]) => <div key={j} className="kartu kartu-angkat" data-rv><h3>{j}</h3><p className="redup">{d}</p></div>)}
+            {template.map(([j, d]) => <div key={j} className="kartu kartu-angkat miring-kursor" data-rv><h3>{j}</h3><p className="redup">{d}</p></div>)}
           </div>
         </section>
 
@@ -190,7 +198,7 @@ export default function Beranda({ searchParams }: { searchParams: { lang?: strin
           <h2 data-rv>{t("Every claim on this page links to the test behind it.", "Setiap klaim di halaman ini bertaut ke uji di baliknya.")}</h2>
           <div className="grid-bukti">
             {bukti.map((x) => (
-              <a key={x.j} className="kartu kartu-bukti" href={x.href} target="_blank" rel="noopener noreferrer" data-rv>
+              <a key={x.j} className="kartu kartu-bukti miring-kursor" href={x.href} target="_blank" rel="noopener noreferrer" data-rv>
                 <b className="tnum">{x.n}</b><h3>{x.j}</h3><p className="redup">{x.d}</p>
               </a>
             ))}

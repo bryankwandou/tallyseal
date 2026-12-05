@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { asalSah } from "@/lib/auth";
 import { catatCrash } from "@/lib/crash";
-import { aturStatus, buatForm, hapusForm, PENGATURAN_AWAL, simpanDraf, simpanPengaturan, terbitkan, type Pengaturan } from "@/lib/form";
+import { alihkanSah, aturStatus, buatForm, hapusForm, PENGATURAN_AWAL, simpanDraf, simpanPengaturan, terbitkan, type Pengaturan } from "@/lib/form";
 import { formMilik } from "@/lib/milik";
 import { normalisasiSkema } from "@/lib/normalisasi";
 
@@ -48,7 +48,10 @@ export async function POST(request: Request, { params }: { params: { id: string 
           tutupPada: b.pengaturan?.tutupPada ? new Date(b.pengaturan.tutupPada).toISOString() : null,
           batas: Number(b.pengaturan?.batas) > 0 ? Math.floor(Number(b.pengaturan.batas)) : null,
           satuPerPerangkat: !!b.pengaturan?.satuPerPerangkat,
+          bukaPada: b.pengaturan?.bukaPada && !Number.isNaN(Date.parse(b.pengaturan.bukaPada)) ? new Date(b.pengaturan.bukaPada).toISOString() : null,
+          alihkan: alihkanSah(b.pengaturan?.alihkan),
         };
+        if (b.pengaturan?.alihkan && !baru.alihkan) return NextResponse.json({ kode: "alihkan" }, { status: 400 });
         const g = await simpanPengaturan(m.f.id, baru, typeof b.slug === "string" ? b.slug : undefined);
         if (g) return NextResponse.json({ kode: g }, { status: 400 });
         return NextResponse.json({ ok: true });

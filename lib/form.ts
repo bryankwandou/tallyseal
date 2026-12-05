@@ -13,8 +13,13 @@ export interface Pengaturan {
   tutupPada?: string | null;
   batas?: number | null;
   satuPerPerangkat?: boolean;
+  /** Formulir baru menerima tanggapan mulai waktu ini. */
+  bukaPada?: string | null;
+  /** Setelah kirim, responden dibawa ke alamat https ini (bukti tetap ditampilkan sebentar). */
+  alihkan?: string | null;
 }
-export const PENGATURAN_AWAL: Pengaturan = { menerima: true, tutupPada: null, batas: null, satuPerPerangkat: false };
+export const PENGATURAN_AWAL: Pengaturan = { menerima: true, tutupPada: null, batas: null, satuPerPerangkat: false, bukaPada: null, alihkan: null };
+export { alihkanSah } from "./alihkan";
 
 export interface BarisForm {
   id: string; pemilik: string; slug: string; draf: Skema; pengaturan: Pengaturan; status: string;
@@ -146,11 +151,12 @@ export async function semuaVersi(id: string): Promise<Versi[]> {
 }
 
 /** Alasan formulir tidak menerima tanggapan, atau null bila terbuka. */
-export async function alasanTutup(f: BarisForm): Promise<null | "tutup" | "jadwal" | "batas" | "arsip" | "belum_terbit"> {
+export async function alasanTutup(f: BarisForm): Promise<null | "tutup" | "jadwal" | "batas" | "arsip" | "belum_terbit" | "belum_buka"> {
   if (f.status === "arsip") return "arsip";
   if (!f.versi_terbit) return "belum_terbit";
   const p = { ...PENGATURAN_AWAL, ...f.pengaturan };
   if (!p.menerima) return "tutup";
+  if (p.bukaPada && Date.parse(p.bukaPada) > Date.now()) return "belum_buka";
   if (p.tutupPada && Date.parse(p.tutupPada) <= Date.now()) return "jadwal";
   if (p.batas && p.batas > 0) {
     const r = await sql()`SELECT count(*)::int n FROM ts_tanggapan WHERE form_id = ${f.id} AND NOT uji`;

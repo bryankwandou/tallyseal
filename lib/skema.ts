@@ -3,7 +3,8 @@
 
 export type JenisItem =
   | "singkat" | "paragraf" | "pilihan" | "centang" | "dropdown" | "skala"
-  | "petak_pilihan" | "petak_centang" | "tanggal" | "waktu" | "angka" | "email" | "info";
+  | "petak_pilihan" | "petak_centang" | "tanggal" | "waktu" | "angka" | "email" | "info"
+  | "peringkat" | "telepon" | "url";
 
 export interface Opsi { id: string; label: string; skor?: number | null; lompat?: string }
 export interface Baris { id: string; label: string }

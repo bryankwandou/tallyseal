@@ -8,6 +8,9 @@ import { verifikasiRantai, type BarisRantai } from "../lib/rantai";
 import { templateIcvi, templateLikert } from "../lib/template";
 import { templateSus } from "../lib/template/sus";
 import type { Jawaban } from "../lib/skema";
+import type { IsiTanggapan } from "../lib/rantai";
+import { labelJawaban, statistik } from "../lib/ringkasan";
+import { alihkanSah } from "../lib/alihkan";
 
 let n = 0;
 const uji = (nama: string, f: () => void) => { f(); n++; console.log("lulus", nama); };
@@ -115,5 +118,64 @@ uji("Rantai: isi dan hash isi diubah bersamaan tetap terdeteksi", () => {
 uji("Rantai: baris dihapus terdeteksi", () => { const r = rantaiContoh(5); r.splice(2, 1); assert.equal(verifikasiRantai("nyata", r).status, "RUSAK"); });
 uji("Rantai: urutan ditukar terdeteksi", () => { const r = rantaiContoh(5); [r[1], r[2]] = [r[2], r[1]]; assert.equal(verifikasiRantai("nyata", r).status, "RUSAK"); });
 uji("Rantai: waktu kolom diubah terdeteksi", () => { const r = rantaiContoh(3); r[0].waktu = new Date(0).toISOString(); assert.equal(verifikasiRantai("nyata", r).status, "RUSAK"); });
+
+// ── Jenis pertanyaan tambahan dan NPS ─────────────────────────────────────
+const opsi3 = [{ id: "a", label: "A" }, { id: "b", label: "B" }, { id: "c", label: "C" }];
+uji("Telepon: format umum diterima, huruf dan terlalu pendek ditolak", () => {
+  const it = { id: "hp", jenis: "telepon" as const, judul: "HP" };
+  assert.equal(periksaItem(it, "+62 812-3456-7890").nilai, "+62 812-3456-7890");
+  assert.equal(periksaItem(it, "(021) 555 0101").nilai, "(021) 555 0101");
+  assert.equal(periksaItem(it, "12345").galat?.kode, "telepon");
+  assert.equal(periksaItem(it, "0812abc4567").galat?.kode, "telepon");
+});
+uji("URL: tanpa skema dilengkapi https, skema lain ditolak", () => {
+  const it = { id: "web", jenis: "url" as const, judul: "Web" };
+  assert.equal(periksaItem(it, "contoh.com/halaman").nilai, "https://contoh.com/halaman");
+  assert.equal(periksaItem(it, "http://contoh.co.id").nilai, "http://contoh.co.id/");
+  assert.equal(periksaItem(it, "javascript:alert(1)").galat?.kode, "url");
+  assert.equal(periksaItem(it, "localhost").galat?.kode, "url");
+});
+uji("Peringkat: urutan lengkap diterima, kurang, ganda, atau opsi asing ditolak", () => {
+  const it = { id: "rk", jenis: "peringkat" as const, judul: "Urutkan", opsi: opsi3, wajib: true };
+  assert.deepEqual(periksaItem(it, ["c", "a", "b"]).nilai, ["c", "a", "b"]);
+  assert.equal(periksaItem(it, ["a", "b"]).galat?.kode, "tidak_sah");
+  assert.equal(periksaItem(it, ["a", "a", "b"]).galat?.kode, "tidak_sah");
+  assert.equal(periksaItem(it, ["a", "b", "x"]).galat?.kode, "tidak_sah");
+  assert.equal(periksaItem(it, undefined).galat?.kode, "wajib");
+});
+uji("Normalisasi: jenis baru dipertahankan, peringkat tanpa Lainnya dan logika lompat", () => {
+  const r = normalisasiSkema({ judul: "x", bagian: [{ id: "b1", item: [
+    { id: "rk", jenis: "peringkat", judul: "R", opsi: opsi3, lainnya: true, lompatAktif: true },
+    { id: "hp", jenis: "telepon", judul: "HP" }, { id: "web", jenis: "url", judul: "Web" },
+  ] }] });
+  assert.ok(r.ok);
+  const it = r.ok ? r.skema.bagian[0].item : [];
+  assert.deepEqual(it.map((x) => x.jenis), ["peringkat", "telepon", "url"]);
+  assert.equal(it[0].opsi!.length, 3);
+  assert.equal(it[0].lainnya, undefined);
+  assert.equal(it[0].lompatAktif, undefined);
+});
+uji("NPS: 9-10 promotor, 0-6 detraktor, skor = selisih persentase", () => {
+  const sk = { judul: "n", bahasa: "en" as const, bagian: [{ id: "b", item: [{ id: "nps", jenis: "skala" as const, judul: "NPS", skala: { min: 0, maks: 10 } }] }] };
+  const isi = [10, 9, 9, 8, 7, 6, 3, 10, 0, 9].map((v) => ({ jawaban: { nps: v } })) as unknown as IsiTanggapan[];
+  const st = statistik(sk, isi)[0];
+  assert.deepEqual(st.nps, { skor: 20, promotor: 5, pasif: 2, detraktor: 3 });
+});
+uji("Ringkasan peringkat: rata-rata posisi dan jumlah peringkat pertama", () => {
+  const sk = { judul: "r", bahasa: "en" as const, bagian: [{ id: "b", item: [{ id: "rk", jenis: "peringkat" as const, judul: "R", opsi: opsi3 }] }] };
+  const isi = [["a", "b", "c"], ["a", "c", "b"], ["b", "a", "c"]].map((v) => ({ jawaban: { rk: v } })) as unknown as IsiTanggapan[];
+  const p = statistik(sk, isi)[0].peringkat!;
+  assert.equal(p[0].label, "A");
+  assert.equal(p[0].pertama, 2);
+  assert.ok(Math.abs(p[0].rerata - 4 / 3) < 1e-9);
+  assert.equal(labelJawaban(sk.bagian[0].item[0], ["c", "a", "b"]), "1. C; 2. A; 3. B");
+});
+uji("Pengalihan: hanya https penuh", () => {
+  assert.equal(alihkanSah("https://contoh.com/terima-kasih"), "https://contoh.com/terima-kasih");
+  assert.equal(alihkanSah("http://contoh.com"), null);
+  assert.equal(alihkanSah("javascript:alert(1)"), null);
+  assert.equal(alihkanSah("https://localhost"), null);
+  assert.equal(alihkanSah(""), null);
+});
 
 console.log(`\n${n} tes lulus`);

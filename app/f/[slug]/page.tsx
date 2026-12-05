@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { cookies } from "next/headers";
 import { PilihBahasa, PilihTema } from "@/components/Kendali";
 import Formulir from "@/components/Formulir";
-import { alasanTutup, formBySlug, versiForm } from "@/lib/form";
+import { alasanTutup, alihkanSah, formBySlug, versiForm } from "@/lib/form";
 import { kamus } from "@/lib/i18n";
 import { SLUG_SUS } from "@/lib/seed";
 import { semuaItem, type Jawaban } from "@/lib/skema";
@@ -54,13 +54,13 @@ export default async function HalamanForm({ params, searchParams }: { params: { 
     const it = items.find((x) => x.id === kunci.slice(4));
     if (!it) continue;
     if (it.jenis === "skala" || it.jenis === "angka") { const n = Number(nilai); if (Number.isFinite(n)) isiAwal[it.id] = n; }
-    else if (it.jenis === "centang") isiAwal[it.id] = nilai.split(",");
+    else if (it.jenis === "centang" || it.jenis === "peringkat") isiAwal[it.id] = nilai.split(",");
     else isiAwal[it.id] = nilai.slice(0, 500);
   }
   return (
     <main lang={bahasa} className="bungkus-form">
       {kendali}
-      <Formulir skema={v.skema} slug={f.slug} bahasa={bahasa} uji={searchParams.uji === "1"} isiAwal={Object.keys(isiAwal).length ? isiAwal : undefined} hashSkema={v.hash_skema} tanpaJangkar={f.slug === SLUG_SUS} />
+      <Formulir skema={v.skema} slug={f.slug} bahasa={bahasa} uji={searchParams.uji === "1"} isiAwal={Object.keys(isiAwal).length ? isiAwal : undefined} hashSkema={v.hash_skema} tanpaJangkar={f.slug === SLUG_SUS} alihkan={sematan ? null : alihkanSah(f.pengaturan?.alihkan)} />
     </main>
   );
 }

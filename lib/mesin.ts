@@ -35,7 +35,7 @@ export function jalur(s: Skema, j: Jawaban): number[] {
 }
 
 // ── Validasi ────────────────────────────────────────────────────────────────
-export type KodeGalat = "wajib" | "setuju" | "panjang_min" | "panjang_maks" | "pola" | "email" | "angka" | "min" | "maks" | "bulat" | "centang_min" | "centang_maks" | "tidak_sah";
+export type KodeGalat = "wajib" | "setuju" | "panjang_min" | "panjang_maks" | "pola" | "email" | "angka" | "min" | "maks" | "bulat" | "centang_min" | "centang_maks" | "tidak_sah" | "telepon" | "url";
 export interface Galat { kode: KodeGalat; nilai?: number; pesan?: string }
 
 const kosong = (v: unknown) =>
@@ -78,6 +78,31 @@ export function periksaItem(it: Item, v: unknown): { nilai?: NilaiJawaban; galat
       if (val.min !== undefined && n < val.min) return g("min", val.min);
       if (val.maks !== undefined && n > val.maks) return g("maks", val.maks);
       return { nilai: n };
+    }
+    case "telepon": {
+      const s = rapikan(v, 30);
+      if (!s) return it.wajib ? { galat: { kode: "wajib" } } : {};
+      const digit = s.replace(/\D/g, "").length;
+      if (!/^\+?[0-9 ().-]+$/.test(s) || digit < 6 || digit > 15) return g("telepon");
+      return { nilai: s };
+    }
+    case "url": {
+      let s = rapikan(v, 2000);
+      if (!s) return it.wajib ? { galat: { kode: "wajib" } } : {};
+      if (!/^[a-z][a-z0-9+.-]*:\/\//i.test(s)) s = "https://" + s;
+      try {
+        const u = new URL(s);
+        if ((u.protocol !== "https:" && u.protocol !== "http:") || !u.hostname.includes(".")) return g("url");
+        return { nilai: u.href };
+      } catch { return g("url"); }
+    }
+    case "peringkat": {
+      // Jawaban = urutan lengkap semua opsi, dari peringkat pertama sampai terakhir.
+      if (!Array.isArray(v)) return g("tidak_sah");
+      const ids = (it.opsi || []).map((o) => o.id);
+      const urut = v.map(String);
+      if (urut.length !== ids.length || new Set(urut).size !== ids.length || !urut.every((x) => ids.includes(x))) return g("tidak_sah");
+      return { nilai: urut };
     }
     case "tanggal": {
       const s = String(v);

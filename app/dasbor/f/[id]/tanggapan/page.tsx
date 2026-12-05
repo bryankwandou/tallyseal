@@ -113,6 +113,18 @@ export default async function Tanggapan({ params, searchParams }: { params: { id
               <h2 className="judul-kartu">{st.item.judul}</h2>
               <p className="redup kecil">{st.jumlah} {t("responses", "tanggapan")}{st.rerata != null ? ` · ${t("mean", "rerata")} ${fmt(st.rerata, b)} · median ${fmt(st.median, b)}` : ""}</p>
               {st.hitung && <Batang data={st.hitung} label={st.item.judul} vertikal={st.item.jenis === "skala"} />}
+              {st.nps && (
+                <p className="nps">
+                  <strong className="tnum">NPS {st.nps.skor > 0 ? "+" : ""}{st.nps.skor}</strong>
+                  <span className="redup kecil">{t("Promoters (9–10)", "Promotor (9–10)")} {st.nps.promotor} · {t("Passives (7–8)", "Pasif (7–8)")} {st.nps.pasif} · {t("Detractors (0–6)", "Detraktor (0–6)")} {st.nps.detraktor}</span>
+                </p>
+              )}
+              {st.peringkat && (
+                <table className="tabel-data">
+                  <thead><tr><th>{t("Option", "Opsi")}</th><th className="kanan">{t("Average rank", "Rata-rata peringkat")}</th><th className="kanan">{t("Ranked first", "Di urutan pertama")}</th></tr></thead>
+                  <tbody>{st.peringkat.map((p) => <tr key={p.label}><td>{p.label}</td><td className="kanan tnum">{p.rerata ? fmt(p.rerata, b) : "–"}</td><td className="kanan tnum">{p.pertama}</td></tr>)}</tbody>
+                </table>
+              )}
               {st.petak && st.petak.map((p) => <div key={p.baris}><h3 className="judul-kecil">{p.baris}</h3><Batang data={p.hitung} label={p.baris} /></div>)}
               {st.teks && st.teks.length > 0 && (
                 <ul className="daftar-teks">{st.teks.slice(0, 200).map((x, i) => <li key={i}>{x}</li>)}</ul>

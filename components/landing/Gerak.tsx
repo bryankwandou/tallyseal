@@ -40,7 +40,7 @@ export default function Gerak() {
     };
     const lepas = () => { p?.style.setProperty("--mx", "0deg"); p?.style.setProperty("--my", "0deg"); };
     if (p && halus) { p.addEventListener("pointermove", gerak); p.addEventListener("pointerleave", lepas); }
-    const bingkai = halus ? Array.from(document.querySelectorAll<HTMLElement>(".bingkai-layar")) : [];
+    const bingkai = halus ? Array.from(document.querySelectorAll<HTMLElement>(".bingkai-layar, .miring-kursor")) : [];
     const miring = (ev: PointerEvent) => {
       const el = ev.currentTarget as HTMLElement;
       const r = el.getBoundingClientRect();

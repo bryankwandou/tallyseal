@@ -10,6 +10,10 @@ export interface StatItem {
   rerata?: number | null;
   median?: number | null;
   petak?: { baris: string; hitung: { label: string; n: number }[] }[];
+  /** Pertanyaan peringkat: rata-rata posisi tiap opsi (1 = paling atas), diurutkan dari yang terbaik. */
+  peringkat?: { label: string; rerata: number; pertama: number }[];
+  /** Skala 0 sampai 10: Net Promoter Score = % promotor (9-10) dikurangi % detraktor (0-6). */
+  nps?: { skor: number; promotor: number; pasif: number; detraktor: number };
 }
 
 export const median = (a: number[]) => {
@@ -26,6 +30,7 @@ export function labelJawaban(it: Item, v: unknown): string {
     const s = String(v);
     return s.startsWith(LAIN) ? s.slice(LAIN.length) : it.opsi?.find((o) => o.id === s)?.label || s;
   }
+  if (it.jenis === "peringkat" && Array.isArray(v)) return v.map((x, i) => `${i + 1}. ${it.opsi?.find((o) => o.id === x)?.label || x}`).join("; ");
   if (it.jenis === "centang" && Array.isArray(v)) return v.map((x) => labelJawaban({ ...it, jenis: "pilihan" }, x)).join("; ");
   if ((it.jenis === "petak_pilihan" || it.jenis === "petak_centang") && typeof v === "object") {
     const o = v as Record<string, string | string[]>;
@@ -53,6 +58,16 @@ export function statistik(skema: Skema, isi: IsiTanggapan[]): StatItem[] {
       const n = nilai.map(Number);
       st.hitung = Array.from({ length: sk.maks - sk.min + 1 }, (_, i) => ({ label: String(sk.min + i), n: n.filter((x) => x === sk.min + i).length }));
       st.rerata = rerata(n); st.median = median(n);
+      if (sk.min === 0 && sk.maks === 10 && !sk.bintang && n.length) {
+        const promotor = n.filter((x) => x >= 9).length, detraktor = n.filter((x) => x <= 6).length;
+        st.nps = { skor: Math.round(((promotor - detraktor) / n.length) * 100), promotor, pasif: n.length - promotor - detraktor, detraktor };
+      }
+    } else if (it.jenis === "peringkat") {
+      const urutan = nilai.filter(Array.isArray) as string[][];
+      st.peringkat = (it.opsi || []).map((o) => {
+        const pos = urutan.map((u) => u.indexOf(o.id)).filter((i) => i >= 0);
+        return { label: o.label, rerata: pos.length ? pos.reduce((a, b) => a + b + 1, 0) / pos.length : 0, pertama: pos.filter((i) => i === 0).length };
+      }).sort((a, b) => a.rerata - b.rerata);
     } else if (it.jenis === "angka") {
       const n = nilai.map(Number);
       st.teks = n.map(String); st.rerata = rerata(n); st.median = median(n);

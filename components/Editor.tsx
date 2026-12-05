@@ -18,6 +18,9 @@ const JENIS: { id: JenisItem; en: string; idn: string }[] = [
   { id: "waktu", en: "Time", idn: "Waktu" },
   { id: "angka", en: "Number", idn: "Angka" },
   { id: "email", en: "Email", idn: "Email" },
+  { id: "telepon", en: "Phone number", idn: "Nomor telepon" },
+  { id: "url", en: "Website link", idn: "Tautan situs" },
+  { id: "peringkat", en: "Ranking", idn: "Peringkat" },
   { id: "info", en: "Title and description", idn: "Judul dan deskripsi" },
 ];
 
@@ -26,6 +29,7 @@ const acak = (awal: string) => awal + Math.random().toString(36).slice(2, 7);
 function itemBaru(jenis: JenisItem): Item {
   const it: Item = { id: acak("q"), jenis, judul: "" };
   if (["pilihan", "centang", "dropdown"].includes(jenis)) it.opsi = [{ id: "o1", label: "Option 1" }, { id: "o2", label: "Option 2" }];
+  if (jenis === "peringkat") it.opsi = [{ id: "o1", label: "Option 1" }, { id: "o2", label: "Option 2" }, { id: "o3", label: "Option 3" }];
   if (jenis === "skala") it.skala = { min: 1, maks: 5, labelMin: "", labelMaks: "" };
   if (jenis === "petak_pilihan" || jenis === "petak_centang") { it.baris = [{ id: "r1", label: "Row 1" }]; it.kolom = [{ id: "c1", label: "Column 1" }, { id: "c2", label: "Column 2" }]; }
   return it;
@@ -172,7 +176,7 @@ function EditorItem({ it, t, tujuan, ubah, naik, turun, hapus, gandakan, ganti }
             <div className="edit-opsi" key={oi}>
               <span className={`tanda-opsi ${it.jenis}`} aria-hidden />
               <input className="isian-garis" value={o.label} onChange={(e) => ubah((x) => { x.opsi![oi].label = e.target.value; })} aria-label={`${t("Option", "Opsi")} ${oi + 1}`} />
-              <input className="isian-skor" type="number" step="any" value={o.skor ?? ""} onChange={(e) => ubah((x) => { x.opsi![oi].skor = e.target.value === "" ? undefined : Number(e.target.value); })} placeholder={t("score", "skor")} aria-label={t("Score", "Skor")} />
+              {it.jenis !== "peringkat" && <input className="isian-skor" type="number" step="any" value={o.skor ?? ""} onChange={(e) => ubah((x) => { x.opsi![oi].skor = e.target.value === "" ? undefined : Number(e.target.value); })} placeholder={t("score", "skor")} aria-label={t("Score", "Skor")} />}
               {it.lompatAktif && (
                 <select value={o.lompat || ""} onChange={(e) => ubah((x) => { x.opsi![oi].lompat = e.target.value || undefined; })} aria-label={t("Go to", "Lompat ke")}>
                   {tujuan.map((x) => <option key={x.v} value={x.v === "" ? "lanjut" : x.v}>{x.l}</option>)}
@@ -183,9 +187,9 @@ function EditorItem({ it, t, tujuan, ubah, naik, turun, hapus, gandakan, ganti }
           ))}
           <div className="baris-tombol kecil">
             <button type="button" className="tautan" onClick={() => ubah((x) => { x.opsi!.push({ id: acak("o"), label: `${t("Option", "Opsi")} ${x.opsi!.length + 1}` }); })}>{t("Add option", "Tambah opsi")}</button>
-            {it.jenis !== "dropdown" && <label className="baris-centang"><input type="checkbox" checked={!!it.lainnya} onChange={(e) => ubah((x) => { x.lainnya = e.target.checked || undefined; })} /> <span>{t('Add "Other"', 'Tambah "Lainnya"')}</span></label>}
+            {it.jenis !== "dropdown" && it.jenis !== "peringkat" && <label className="baris-centang"><input type="checkbox" checked={!!it.lainnya} onChange={(e) => ubah((x) => { x.lainnya = e.target.checked || undefined; })} /> <span>{t('Add "Other"', 'Tambah "Lainnya"')}</span></label>}
             <label className="baris-centang"><input type="checkbox" checked={!!it.acak} onChange={(e) => ubah((x) => { x.acak = e.target.checked || undefined; })} /> <span>{t("Shuffle option order", "Acak urutan opsi")}</span></label>
-            {it.jenis !== "centang" && <label className="baris-centang"><input type="checkbox" checked={!!it.lompatAktif} onChange={(e) => ubah((x) => { x.lompatAktif = e.target.checked || undefined; })} /> <span>{t("Go to section based on answer", "Buka bagian berdasarkan jawaban")}</span></label>}
+            {(it.jenis === "pilihan" || it.jenis === "dropdown") && <label className="baris-centang"><input type="checkbox" checked={!!it.lompatAktif} onChange={(e) => ubah((x) => { x.lompatAktif = e.target.checked || undefined; })} /> <span>{t("Go to section based on answer", "Buka bagian berdasarkan jawaban")}</span></label>}
           </div>
         </div>
       )}
@@ -197,6 +201,7 @@ function EditorItem({ it, t, tujuan, ubah, naik, turun, hapus, gandakan, ganti }
           <label className="medan">{t("Left label", "Label kiri")}<input value={it.skala.labelMin || ""} onChange={(e) => ubah((x) => { x.skala!.labelMin = e.target.value; })} /></label>
           <label className="medan">{t("Right label", "Label kanan")}<input value={it.skala.labelMaks || ""} onChange={(e) => ubah((x) => { x.skala!.labelMaks = e.target.value; })} /></label>
           <label className="baris-centang"><input type="checkbox" checked={!!it.skala.bintang} disabled={it.skala.min !== 1} onChange={(e) => ubah((x) => { if (e.target.checked) x.skala!.bintang = true; else delete x.skala!.bintang; })} /> <span>{t("Show as stars (scale must start at 1)", "Tampilkan sebagai bintang (skala harus mulai dari 1)")}</span></label>
+          <button type="button" className="tautan" onClick={() => ubah((x) => { x.skala = { min: 0, maks: 10, labelMin: t("Not at all likely", "Sangat tidak mungkin"), labelMaks: t("Extremely likely", "Sangat mungkin") }; })}>{t("Use Net Promoter Score (0 to 10, NPS shown in the summary)", "Pakai Net Promoter Score (0 sampai 10, NPS tampil di ringkasan)")}</button>
         </div>
       )}
 
