@@ -15,6 +15,11 @@ W, H = 1280, 800
 
 def jeda(pg, ms): pg.wait_for_timeout(ms)
 
+# Email akun uji yang acak diganti alamat contoh di header sebelum memotret.
+RAPI = r"""document.querySelectorAll('header *').forEach(e => { if (e.children.length === 0 && /@example\.com/.test(e.textContent)) e.textContent = 'rani@example.com'; })"""
+def potret(pg, path, y=0):
+    pg.evaluate(f"window.scrollTo(0, {y})"); jeda(pg, 500); pg.evaluate(RAPI); pg.screenshot(path=path)
+
 with sync_playwright() as p:
     b = p.chromium.launch()
     c = b.new_context(viewport={"width": W, "height": H}, record_video_dir=tmp, record_video_size={"width": W, "height": H}, color_scheme="light", locale="en-US")
@@ -38,9 +43,9 @@ with sync_playwright() as p:
     except Exception as e:
         print("lewati bintang:", e)
     pg.wait_for_selector("text=All changes saved", timeout=15000)
-    pg.evaluate("window.scrollTo(0, 0)"); jeda(pg, 700)
-    pg.screenshot(path=os.path.join(LAYAR, "editor.png"))
-    pg.screenshot(path=os.path.join(AKAR, "public", "walkthrough-poster.png"))
+    pg.reload(wait_until="networkidle"); jeda(pg, 1000)
+    potret(pg, os.path.join(LAYAR, "editor.png"), 0)
+    potret(pg, os.path.join(AKAR, "public", "walkthrough-poster.png"), 0)
     pg.mouse.wheel(0, 700); jeda(pg, 1200); pg.evaluate("window.scrollTo(0, 0)"); jeda(pg, 400)
 
     pg.click("button:has-text('Publish')")
@@ -51,7 +56,7 @@ with sync_playwright() as p:
 
     # Bagikan
     pg.goto(U + f"/dasbor/f/{id_form}/bagikan", wait_until="networkidle"); jeda(pg, 1500)
-    pg.screenshot(path=os.path.join(LAYAR, "bagikan.png"))
+    potret(pg, os.path.join(LAYAR, "bagikan.png"), 0)
     pg.mouse.wheel(0, 500); jeda(pg, 1000)
 
     # Isi sebagai responden
@@ -74,7 +79,8 @@ with sync_playwright() as p:
         if r != 200: print("kirim gagal", r)
 
     pg.goto(U + f"/dasbor/f/{id_form}/tanggapan", wait_until="networkidle"); jeda(pg, 2200)
-    pg.screenshot(path=os.path.join(LAYAR, "ringkasan.png"))
+    y = pg.evaluate("""(() => { const h = Array.from(document.querySelectorAll('h2, h3')).find(e => /Scores/.test(e.textContent)); return h ? Math.max(0, h.getBoundingClientRect().top + scrollY - 90) : 380; })()""")
+    potret(pg, os.path.join(LAYAR, "ringkasan.png"), y)
     pg.mouse.wheel(0, 600); jeda(pg, 1500); pg.mouse.wheel(0, 600); jeda(pg, 1500)
 
     kuki = c.cookies()

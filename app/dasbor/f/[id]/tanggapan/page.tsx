@@ -205,7 +205,7 @@ function Batang({ data, label, vertikal = false }: { data: { label: string; n: n
         {data.map((d) => (
           <div className="kolom-batang" key={d.label} title={`${d.label}: ${d.n} (${Math.round((d.n / total) * 100)}%)`}>
             <span className="nilai-batang tnum">{d.n}</span>
-            <span className="batang-v" style={{ ["--h" as string]: `${(d.n / maks) * 100}%` }} />
+            <span className="batang-v" style={{ ["--f" as string]: String(d.n / maks) }} />
             <span className="label-batang">{d.label}</span>
           </div>
         ))}

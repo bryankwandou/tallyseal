@@ -59,7 +59,7 @@ export default function Beranda({ searchParams }: { searchParams: { lang?: strin
   const bukti = [
     { n: "100", j: t("Lighthouse accessibility", "Aksesibilitas Lighthouse"), d: t("Landing page and form, light and dark.", "Halaman depan dan formulir, terang dan gelap."), href: `${REPO}/tree/main/docs/bukti` },
     { n: "3", j: t("Browser engines tested", "Mesin browser diuji"), d: t("Chromium, Firefox and WebKit, desktop and phone sizes.", "Chromium, Firefox, dan WebKit, ukuran desktop dan HP."), href: `${REPO}/blob/main/docs/uji_landing.py` },
-    { n: "7/7", j: t("Access checks passed", "Uji hak akses lulus"), d: t("A second account cannot read, edit or export your form.", "Akun lain tidak bisa membaca, mengubah, atau mengekspor formulir Anda."), href: `${REPO}/blob/main/scripts/uji-akses-lintas-akun.mjs` },
+    { n: "11/11", j: t("Access checks passed", "Uji hak akses lulus"), d: t("A second account cannot read, edit, export or delete your form.", "Akun lain tidak bisa membaca, mengubah, mengekspor, atau menghapus formulir Anda."), href: `${REPO}/blob/main/scripts/uji-akses-lintas-akun.mjs` },
     { n: "0", j: t("Ways to edit a stored answer", "Cara mengubah jawaban tersimpan"), d: t("The database refuses UPDATE, DELETE and TRUNCATE on answers.", "Basis data menolak UPDATE, DELETE, dan TRUNCATE pada jawaban."), href: `${REPO}/blob/main/lib/db.ts` },
   ];
 
